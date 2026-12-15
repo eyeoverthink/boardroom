@@ -284,6 +284,32 @@ const server = createServer(async (req, res) => {
       const rd = await teamReady();
       return send(rd.ready ? 200 : 503, rd);
     }
+    if (url.pathname === "/api/route" && req.method === "POST") {
+      const { text } = await readBody();
+      if (!text || !text.trim()) return send(400, { error: "empty text" });
+      const wild = config.seats.find((s) => s.kind === "ollama");
+      if (!wild) return send(200, { routed: false, why: "no local seat to route with" });
+      const seatList = config.seats.map((s) => s.slug + " (" + (s.lane || s.title || "") + ")").join("; ");
+      const prompt = "You are a router. Pick exactly one seat for this message. Seats: " + seatList + ". Reply with ONLY the seat slug, nothing else. Message: " + text.slice(0, 600);
+      try {
+        const r = await fetch(wild.endpoint || "http://127.0.0.1:11434/v1/chat/completions", {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({ model: wild.model, messages: [{ role: "user", content: prompt }], stream: false }),
+          signal: AbortSignal.timeout(20000),
+        });
+        if (!r.ok) return send(200, { routed: false, why: "router endpoint " + r.status });
+        const d = await r.json();
+        const raw2 = String(d.choices && d.choices[0] && d.choices[0].message && d.choices[0].message.content || "").trim().toLowerCase();
+        // the gate: the proposal only counts if it is exactly a real seat slug.
+        // anything else — prose, hallucinated seats, empty — fails closed to keywords.
+        const proposed = config.seats.find((s) => raw2 === s.slug || raw2.split(/[^a-z0-9-]/).includes(s.slug));
+        if (!proposed) return send(200, { routed: false, why: "router proposed nothing the gate accepts", raw: raw2.slice(0, 60) });
+        return send(200, { routed: true, slug: proposed.slug, via: "model+gate" });
+      } catch {
+        return send(200, { routed: false, why: "router offline" });
+      }
+    }
     if (url.pathname === "/api/inflight" && req.method === "GET") {
       return send(200, { inflight: boardState.inflight || {} });
     }

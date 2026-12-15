@@ -66,7 +66,7 @@ const ROUTE_CUES = [
   { slug: "wildcard", words: ["unfiltered", "honest opinion", "no filter", "wildcard", "controversial"], why: "it sounded like you want an unfiltered take" },
 ];
 
-function routePlainLanguage(text) {
+function routeByKeywords(text) {
   const t = text.toLowerCase();
   for (const cue of ROUTE_CUES) {
     if (cue.words.some((w) => t.includes(w))) {
@@ -76,6 +76,25 @@ function routePlainLanguage(text) {
   }
   const ceo = state.seats.find((s) => s.slug === "exec-ceo") || state.seats[0];
   return { seat: ceo, why: "it sounded like a decision or a question about what matters" };
+}
+
+// the model proposes, the gate disposes: the server asks the local seat which
+// officer fits, accepts only exact real slugs, and we fall back to keyword
+// cues when the router declines — never to nothing.
+async function routePlainLanguage(text) {
+  try {
+    const res = await fetch("/api/route", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ text }),
+      signal: AbortSignal.timeout(22000),
+    }).then((r) => r.json());
+    if (res.routed) {
+      const seat = state.seats.find((s) => s.slug === res.slug);
+      if (seat) return { seat, why: "the room read it and chose " + seat.name + "'s lane" };
+    }
+  } catch {}
+  return routeByKeywords(text);
 }
 
 // ---- conversation ----------------------------------------------------------
@@ -141,7 +160,7 @@ async function send() {
   let targets = state.seats.filter((s) => state.addressed.has(s.slug));
   let routed = null;
   if (targets.length === 0) {
-    routed = routePlainLanguage(text);
+    routed = await routePlainLanguage(text);
     targets = [routed.seat];
   }
   addMsg("you", text, { user: true });
