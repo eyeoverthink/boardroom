@@ -246,3 +246,52 @@ resuming after a crash: restart the organism (§1), verify (§1), read the
 route log and skill registry for accumulated evidence, and resume at §5's
 interrupted item. The doctrine is in PROTOCOL.md. The architecture is in
 SYSTEM-OVERVIEW.md. This document is the thread.
+
+## the reasoning-capture doctrine (December 15, late — the user's directive)
+
+"you dont even see ur thoughts, its context, i pay for, and its wasted" —
+the sharpest systems observation of the project. inference output is
+information. the thinking trace is the MOST information-dense artifact a
+model produces, and everywhere in the industry it evaporates: providers
+filter it, interfaces hide it behind buttons, models never learn from
+their own reasoning. here, it does not evaporate.
+
+IMPLEMENTED:
+1. OS officer-turn processes capture full operational cognition into
+   signed durable rows: answer, duration, cost, session — LIVE-verified
+   with wildcard answering through the real pipeline (agentic-os,
+   commit series ending the seat-field fix)
+2. harvest.mjs — the evaluation half. reads captured cognition, measures
+   cost shape per seat, clusters failures, hunts bluffs. the anti-bluff
+   heuristic is ATTACK-TESTED: planted fluent bluffs caught, concrete
+   answers spared. the attack caught a real regex bug (/i blinding [A-Z]).
+   heuristic honestly bounded: suspects queued for review, not convicted.
+3. first honest numbers: 25830ms captured inference, cost 0.116,
+   zero bluff-shaped replies in sample. small sample — crash-era losses —
+   but the pipeline runs.
+
+THE TINY-MODEL VISION (the user's entity-component hierarchy):
+a needle, tinyLLM, tinyLLama at each level — small interpreters that
+catch things, write tools, watch steps. VALIDATED SEED: wildcard, the
+local ollama seat, answered a real question at ZERO cost in 5 seconds,
+correctly articulating the system's own doctrine. small models at the
+right level are not a compromise — they are the architecture:
+  level 0: HDC gate — microseconds, pattern match, zero model at all
+  level 1: tiny local models (wildcard, 3B router) — cheap interpretation
+  level 2: lane officers — domain cognition
+  level 3: frontier escalation — rare, expensive, crystallized after
+each level captures what it cannot handle upward and crystallizes what
+it learns downward. the cascade is the economy.
+
+OPEN — the honest frontier:
+- internal chain-of-thought is NOT yet captured: SDK turn records carry
+  replies, not reasoning. if the runtime exposes thinking streams, wire
+  them into the capture layer; if not, operational traces (tool calls,
+  decisions, timing) are what we have — already valuable, honestly
+  incomplete.
+- the harvester is batch, not continuous. periodic/dREAM-cycle scheduling
+  is the consolidation loop's home.
+- cross-model reasoning evaluation through the squad: the user envisions
+  captured reasoning EVALUATED by the boardroom itself — officers
+  reviewing captured cognition as a deliberation input. the harvester
+  report is the first artifact shaped for exactly that consumption.
