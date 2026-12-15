@@ -9,3 +9,5 @@ board/.membrane-key
 board/membrane-crossings.jsonl
 board/turns/
 board/supervisor-status.json
+board/commissions.jsonl
+board/.mcp-token

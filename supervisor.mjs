@@ -39,6 +39,18 @@ const SERVICES = [
     dependsOn: "factory",
   },
   {
+    name: "commission-bridge",
+    cwd: root,
+    args: ["commission-server.mjs"],
+    probe: "http://127.0.0.1:4391/mcp",
+    probeMethod: "POST",
+    probeHeaders: () => ({
+      "content-type": "application/json",
+      authorization: "Bearer " + readToken(join(root, "board")),
+    }),
+    probeBody: JSON.stringify({ jsonrpc: "2.0", id: 0, method: "initialize", params: { protocolVersion: "2025-06-18", capabilities: {}, clientInfo: { name: "supervisor", version: "1" } } }),
+  },
+  {
     name: "boardroom",
     cwd: root,
     args: ["server.mjs"],
