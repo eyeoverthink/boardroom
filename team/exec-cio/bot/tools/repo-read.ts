@@ -1,6 +1,7 @@
 import { defineTool } from "@grok/agent-sdk/tools";
 import * as z from "zod/v4";
 import { readFile, readdir } from "node:fs/promises";
+import { redact } from "../lib/redact";
 import { join, normalize } from "node:path";
 
 const root = () => process.env.MF_REPO || "V:/fray-test/boardroom";
@@ -26,6 +27,8 @@ export default defineTool({
       };
     }
     const text = await readFile(full, "utf8");
-    return { path, bytes: text.length, text: text.slice(0, 40000) };
+    const cut = text.slice(0, 40000);
+    const sealed = redact(cut);
+    return { path, bytes: text.length, text: sealed.text, redactions: sealed.redactions || undefined };
   },
 });

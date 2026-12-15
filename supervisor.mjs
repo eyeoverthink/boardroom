@@ -165,5 +165,21 @@ function shutdown() {
 process.on("SIGINT", shutdown);
 process.on("SIGTERM", shutdown);
 
+// single-instance lock: two supervisors fight over ports and crash-loop the
+// services they are meant to keep alive (observed live). A live pid in the
+// lock file means refuse to start.
+const PID_FILE = join(root, "board", "supervisor.pid");
+try {
+  const existing = Number(readFileSync(PID_FILE, "utf8"));
+  if (existing && existing !== process.pid) {
+    try {
+      process.kill(existing, 0);
+      console.error("supervisor already running as pid " + existing + " — refusing to start a duplicate");
+      process.exit(1);
+    } catch {}
+  }
+} catch {}
+writeFileSync(PID_FILE, String(process.pid));
+
 log("supervisor", "starting — services: " + SERVICES.map((s) => s.name).join(", "));
 readinessLoop();

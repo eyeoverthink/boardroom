@@ -1,4 +1,5 @@
 import { defineTool } from "@grok/agent-sdk/tools";
+import { redact } from "../lib/redact";
 import * as z from "zod/v4";
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
@@ -27,12 +28,15 @@ export default defineTool({
         maxBuffer: 1024 * 512,
         shell: false,
       });
-      return { ok: true, stdout: stdout.slice(-6000), stderr: stderr.slice(-2000) };
+      const so = redact(stdout.slice(-6000)), se = redact(stderr.slice(-2000));
+      return { ok: true, stdout: so.text, stderr: se.text, redactions: so.redactions + se.redactions || undefined };
     } catch (e: any) {
+      const so = redact(String(e.stdout || "").slice(-6000)), se = redact(String(e.stderr || e.message).slice(-2000));
       return {
         ok: false,
-        stdout: String(e.stdout || "").slice(-6000),
-        stderr: String(e.stderr || e.message).slice(-2000),
+        stdout: so.text,
+        stderr: se.text,
+        redactions: so.redactions + se.redactions || undefined,
       };
     }
   },

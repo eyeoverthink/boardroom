@@ -11,3 +11,4 @@ board/turns/
 board/supervisor-status.json
 board/commissions.jsonl
 board/.mcp-token
+board/supervisor.pid

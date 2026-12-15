@@ -1,4 +1,5 @@
 import { defineTool } from "@grok/agent-sdk/tools";
+import { redact } from "../lib/redact";
 import * as z from "zod/v4";
 
 const base = process.env.BOARDROOM_URL || "http://127.0.0.1:4610";
@@ -15,7 +16,9 @@ export default defineTool({
         body: JSON.stringify({ action: "dom" }),
         signal: AbortSignal.timeout(20000),
       });
-      return await r.json();
+      const data = await r.json();
+      const sealed = redact(JSON.stringify(data));
+      return sealed.redactions ? { ...JSON.parse(sealed.text), redactions: sealed.redactions } : data;
     } catch (e) {
       return { ok: false, error: "control plane unreachable — is the boardroom server running?" };
     }

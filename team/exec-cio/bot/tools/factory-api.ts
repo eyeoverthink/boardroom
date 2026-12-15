@@ -1,4 +1,5 @@
 import { defineTool } from "@grok/agent-sdk/tools";
+import { redact } from "../lib/redact";
 import * as z from "zod/v4";
 
 const baseUrl = process.env.MF_API || "http://localhost:4387";
@@ -13,6 +14,7 @@ export default defineTool({
     if (!path.startsWith("/api")) throw new Error("Only /api paths");
     const r = await fetch(baseUrl + path, { headers: { "x-ouro": "1" } });
     const text = await r.text();
-    return { status: r.status, body: text.slice(0, 12000) };
+    const sealed = redact(text.slice(0, 12000));
+    return { status: r.status, body: sealed.text, redactions: sealed.redactions || undefined };
   },
 });
