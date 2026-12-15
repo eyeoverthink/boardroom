@@ -333,6 +333,11 @@ const server = createServer(async (req, res) => {
         return send(200, rec);
       } catch { return send(404, { error: "unknown turn" }); }
     }
+    if (url.pathname === "/api/harvest" && req.method === "GET") {
+      const { harvestAndPersist } = await import("./harvest.mjs");
+      const report = await harvestAndPersist();
+      return send(200, report);
+    }
     if (url.pathname === "/api/ready" && req.method === "GET") {
       const rd = await teamReady();
       return send(rd.ready ? 200 : 503, rd);

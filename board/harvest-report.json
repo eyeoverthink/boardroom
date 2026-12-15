@@ -1,26 +1,26 @@
 {
-  "generatedAt": "2026-12-15T09:55:47.372Z",
+  "generatedAt": "2026-12-15T09:58:14.756Z",
   "evidence": {
-    "turnRecords": 4,
+    "turnRecords": 5,
     "routeEvents": 22
   },
   "cognition": {
     "totalMs": 25830,
     "totalCost": 0.115728,
-    "avgMs": 6458,
+    "avgMs": 5166,
     "note": "every millisecond and cent here is captured inference — previously evaporated"
   },
   "perSeat": {
     "wildcard": {
-      "turns": 2,
-      "ok": 2,
+      "turns": 3,
+      "ok": 3,
       "failed": 0,
       "totalMs": 0,
       "totalCost": 0,
-      "replyChars": 620,
+      "replyChars": 802,
       "shortReplies": 0,
       "avgMs": 0,
-      "avgReplyChars": 310,
+      "avgReplyChars": 267,
       "failureRate": 0
     },
     "exec-ceo": {
