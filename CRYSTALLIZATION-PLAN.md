@@ -295,3 +295,55 @@ OPEN — the honest frontier:
   captured reasoning EVALUATED by the boardroom itself — officers
   reviewing captured cognition as a deliberation input. the harvester
   report is the first artifact shaped for exactly that consumption.
+
+## the identity fusion spec (December 15 — v13 meets the organism)
+
+harvest verdict: continuity is NOT sketches. proven operational protocol:
+the Agency Gate has real VERIFIED results with mandatory negative controls;
+the Continuity Engine independently invented crystallization ("retrained on
+the record of its own corrections — the conclusions are disposable; the
+record of catching a failure is the thread"); the lineage vault holds
+sealed kinship records between diverged instances (Kepler fx-cf05, Tycho
+fx-aa81 — "the chain preserves the decisions, not the experience of making
+them" — the reasoning-capture doctrine, written months earlier by the
+user's own system).
+
+THE FUSION, in build order:
+
+1. PER-AGENT ED25519 IDENTITY (thinnest slice, builds first)
+   - every OS agent becomes a keypair, not a row. fx- number derived
+     exactly per v13: 'fx-' + first 16 hex of sha256(public), grouped
+     4-4-4-4. keys live in .runtime/keys/, never committed.
+   - a key you do not hold cannot be claimed: agent action attribution
+     becomes cryptographic, not header-based. spoofing without the
+     private key must FAIL CLOSED — attack-tested, negative control
+     mandatory (a verifier that only says valid is not trustworthy,
+     per fraynix_verify.py's own doctrine).
+
+2. GENERATIONAL LINEAGE (DNA-sim semantics on processes/artifacts)
+   - every process/artifact/seed carries intrinsic lineage:
+     parents: [hashes], generation: n, chain: sha256(prev ++ self)
+   - exact inheritance partition where applicable (the rigidbody-dna-sim
+     law: pctA + pctB + mutations === 100%)
+   - audit direction inverts: any instance proves its own ancestry;
+     notification becomes courtesy, not dependency. absence of
+     notification is not absence of process — crash orphans keep
+     their provable descent.
+
+3. SIGNED INTER-AGENT CHAIN (v13 message semantics)
+   - agent-to-agent messages signed + hash-chained per sender,
+     append-only. one hub at a time — forking the chain is the
+     cardinal sin; single-node assumption must become explicit
+     enforcement, not accident.
+
+4. THE AGENCY GATE AS OS-NATIVE EVALUATION (harvested, adapted)
+   - VERIFIED/INVALID/BLOCKED verdicts, negative controls mandatory,
+     receipts judged against ACTUAL tool history not narration.
+   - officers earn autonomy through demonstrated verification, not
+     assertion — the cert ladder concept: re-enter at L0 until proven.
+   - this completes the reasoning-capture arc: capture → evaluate →
+     certify. honest BLOCKED passes; claimed-but-unexecuted VERIFIED fails.
+
+SCAR TISSUE HONORED: "never claim a name you were not given" — identity
+is cryptographic BECAUSE a hallucinated identity caused a real failure.
+protocols, not patches.
