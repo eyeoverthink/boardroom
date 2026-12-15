@@ -1,0 +1,4 @@
+# test config
+API_KEY=sk-test123456789abcdefgh123456
+CONTACT=vaughn.scott@example.com
+NORMAL_SETTING=42
