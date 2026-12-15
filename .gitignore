@@ -4,3 +4,4 @@ board/media/*.webm
 !board/media/session-first-contact.webm
 !board/media/session-cio-first-mission.webm
 *.log
+team/*/.agent-serve/

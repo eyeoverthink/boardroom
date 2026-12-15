@@ -3,7 +3,7 @@ import * as z from "zod/v4";
 import { writeFile, mkdir } from "node:fs/promises";
 import { join, normalize, dirname } from "node:path";
 
-const root = () => process.env.MF_REPO || "V:/fray-test/AUTONOMOUS-AGENT-FACTORY";
+const root = () => process.env.MF_REPO || "V:/fray-test/boardroom";
 export default defineTool({
   description:
     "Write a file in the ai-media-factory-system repository. Creates parent directories. You own your changes — review them with repo-read before committing.",

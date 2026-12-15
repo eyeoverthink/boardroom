@@ -4,7 +4,7 @@ import { execFile } from "node:child_process";
 import { promisify } from "node:util";
 
 const run = promisify(execFile);
-const root = () => process.env.MF_REPO || "V:/fray-test/AUTONOMOUS-AGENT-FACTORY";
+const root = () => process.env.MF_REPO || "V:/fray-test/boardroom";
 export default defineTool({
   description:
     "Stage and commit repository changes with a clear message. Never pushes. Commit only work you have verified with repo-run.",

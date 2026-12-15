@@ -51,7 +51,7 @@ async function teamHealth() {
 function sdkTurn(slug, text, sessionId) {
   return new Promise((resolve) => {
     const args = [CLI, "run", "--url", `${TEAM_BASE}/${slug}`, "--slug", slug, "--message", text, "--json", "--no-trace"];
-    if (sessionId) args.push("--session", sessionId);
+    if (sessionId) args.push("--continuation-token", sessionId);
     const t0 = Date.now();
     const p = spawn(process.execPath, args, { shell: false });
     let out = "", err = "";
@@ -71,7 +71,7 @@ function sdkTurn(slug, text, sessionId) {
           try { return JSON.parse('"' + raw + '"'); } catch { return raw; }
         };
         const reply = grab(/"result"\s*:\s*"((?:[^"\\]|\\.)*)"/g);
-        const sessionId = grab(/"sessionId"\s*:\s*"((?:[^"\\]|\\.)*)"/g) || grab(/"sdkAgentId"\s*:\s*"((?:[^"\\]|\\.)*)"/g);
+        const sessionId = grab(/"continuationToken"\s*:\s*"((?:[^"\\]|\\.)*)"/g) || grab(/"sessionId"\s*:\s*"((?:[^"\\]|\\.)*)"/g);
         const costM = both.match(/"totalCostUsd"\s*:\s*([0-9.]+)/);
         if (!reply) return resolve({ ok: false, error: (out + err).slice(-400), ms: Date.now() - t0 });
         resolve({
@@ -138,6 +138,10 @@ const server = createServer(async (req, res) => {
         if (result.sessionId) { boardState.sessions[slug] = result.sessionId; saveState(); }
       }
       return send(result.ok === false && result.error ? 200 : 200, result);
+    }
+    if (url.pathname === "/api/debug-health") {
+      const h = await teamHealth();
+      return send(200, { health: h, teamBase: TEAM_BASE, teamProcAlive: !!teamProc });
     }
     if (url.pathname === "/api/board") {
       if (req.method === "GET") return send(200, boardState);
