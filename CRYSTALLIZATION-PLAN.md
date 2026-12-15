@@ -442,3 +442,35 @@ for crystals/skills — the artifact classes this ritual exists to carry),
 tmp+rename per file (cross-file crash atomicity best-effort, documented
 not claimed). large-brain continuity: chunk into multi-capsule fleets,
 each capsule independently verified — design obvious, open.
+
+## static pre-instantiation gate (December 15 — boundary-box-sdk harvest)
+
+the capsule gate gained its missing layer, ported from boundary-box-sdk
+v3.0.0 (Apache-2.0, zero-dep): containment as intrinsic artifact geometry,
+verified BEFORE instantiation. the layering doctrine:
+
+  static geometry (imports=0, memory max declared, no start section,
+  bounded code) -> THEN execution verification (self-proof + host reproof)
+
+why static-first matters: a WASM start section executes AT INSTANTIATION —
+upstream of everything the execution gate can see. unbounded memory.grow
+is resource exhaustion no zero-import policy catches. the static gate sees
+the geometry the execution gate structurally cannot.
+
+attack-proven (4/4): unbounded memory rejected (MEMORY_MAX_REQUIRED),
+start section rejected (FORBIDDEN_START_SECTION), host imports rejected
+(FORBIDDEN_WASM_IMPORT). honest capsules pass clean — memory pinned
+min=max by construction, the geometry was already correct unconsciously.
+
+honest limit inherited and documented: neither gate bounds run time —
+a zero-import infinite loop in verify_tag still hangs. resource-bounded
+execution remains the open hard problem of the artifact doctrine.
+
+boundary-box-sdk itself: the mature hardened sibling — Ed25519 trust model
+(signatures only under caller-passed keys, small-order keys refused),
+9-state TruthLedger requiring evidence for VERIFIED states, framed structs
+with keyed footers, CSS containment auditing. the v3.0.0 hardening pass
+is the same generation as the agency gate: trust nothing by default,
+require keys explicitly, refuse cryptographic edge cases. composer pieces
+for future harvesting: interval arithmetic (outward rounding) for the
+transmuter, FramedBoxStruct for artifact framing.
