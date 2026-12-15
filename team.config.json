@@ -6,6 +6,6 @@
     { "slug": "exec-cio", "name": "CIO", "title": "Chief Information", "lane": "Evidence, provenance, zero-leak", "color": "#9fd8a5", "kind": "sdk", "initials": "CIO" },
     { "slug": "cmo", "name": "CMO", "title": "Chief Media", "lane": "Posters, ads, shorts, longs, film — concept to crew", "color": "#d88fb4", "kind": "sdk", "initials": "CMO" },
     { "slug": "maintenance", "name": "Wrench", "title": "Maintenance", "lane": "Ground-up diagnosis, evidence before theory", "color": "#b4a5d8", "kind": "sdk", "initials": "MNT" },
-    { "slug": "wildcard", "name": "Wildcard", "title": "Unaligned advisor", "lane": "The unconventional read, candor without padding", "color": "#d87f7f", "kind": "ollama", "model": "hf.co/bofenghuang/violet twists-qwen3-8b", "endpoint": "http://127.0.0.1:11434/v1/chat/completions", "initials": "WLD" }
+    { "slug": "wildcard", "name": "Wildcard", "title": "Unaligned advisor", "lane": "The unconventional read, candor without padding", "color": "#d87f7f", "kind": "ollama", "model": "eyeoverthink/FRAYNIX-PROTOCOL:3b", "endpoint": "http://127.0.0.1:11434/v1/chat/completions", "initials": "WLD" }
   ]
 }
