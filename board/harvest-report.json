@@ -1,0 +1,65 @@
+{
+  "generatedAt": "2026-12-15T09:55:47.372Z",
+  "evidence": {
+    "turnRecords": 4,
+    "routeEvents": 22
+  },
+  "cognition": {
+    "totalMs": 25830,
+    "totalCost": 0.115728,
+    "avgMs": 6458,
+    "note": "every millisecond and cent here is captured inference — previously evaporated"
+  },
+  "perSeat": {
+    "wildcard": {
+      "turns": 2,
+      "ok": 2,
+      "failed": 0,
+      "totalMs": 0,
+      "totalCost": 0,
+      "replyChars": 620,
+      "shortReplies": 0,
+      "avgMs": 0,
+      "avgReplyChars": 310,
+      "failureRate": 0
+    },
+    "exec-ceo": {
+      "turns": 1,
+      "ok": 1,
+      "failed": 0,
+      "totalMs": 9907,
+      "totalCost": 0.04208,
+      "replyChars": 102,
+      "shortReplies": 0,
+      "avgMs": 9907,
+      "avgReplyChars": 102,
+      "failureRate": 0
+    },
+    "exec-cio": {
+      "turns": 1,
+      "ok": 1,
+      "failed": 0,
+      "totalMs": 15923,
+      "totalCost": 0.073648,
+      "replyChars": 649,
+      "shortReplies": 0,
+      "avgMs": 15923,
+      "avgReplyChars": 649,
+      "failureRate": 0
+    }
+  },
+  "antiBluff": {
+    "suspects": [],
+    "verdict": "no bluff-shaped replies in captured cognition"
+  },
+  "failures": [],
+  "routing": {
+    "freeRoutes": 9,
+    "escalations": 13,
+    "marginRange": [
+      0.0212,
+      0.1127
+    ],
+    "crystallizationSavings": 9
+  }
+}
