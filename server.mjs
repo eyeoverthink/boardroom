@@ -3,6 +3,8 @@
 // The team runtime is `agent-sdk serve` over team/; the boardroom shells the SDK
 // CLI for turns so session continuity is handled by the runtime, not reimplemented.
 import { controlPlane } from "./control-plane.mjs";
+import { detect, SealSession, MEMBRANE_NOTE } from "./membrane.mjs";
+import { createHmac, randomBytes } from "node:crypto";
 import { createServer } from "node:http";
 import { spawn } from "node:child_process";
 import { readFile, writeFile, mkdir } from "node:fs/promises";
@@ -45,6 +47,42 @@ async function teamHealth() {
     const r = await fetch(`${TEAM_BASE}/v1/health`, { signal: AbortSignal.timeout(2500) });
     return r.ok;
   } catch { return false; }
+}
+
+
+// ---- privacy membrane: seal what crosses to cloud inference -------------------
+// Per-seat persistent sessions keep placeholders stable across a conversation
+// (one placeholder must mean the same value in turn 9 as in turn 1). Local seats
+// (ollama) never cross, so they are never sealed. The membrane covers the
+// message channel only — file contents officers read through their own tools
+// travel inside the runtime and are NOT covered. Crossings are logged with
+// keyed HMAC tags so the record proves what was withheld without revealing it.
+const membraneKeyFile = join(root, "board", ".membrane-key");
+let membraneKey;
+try {
+  membraneKey = existsSync(membraneKeyFile) ? (await readFile(membraneKeyFile, "utf8")).trim() : null;
+  if (!membraneKey) {
+    membraneKey = randomBytes(32).toString("hex");
+    await writeFile(membraneKeyFile, membraneKey, { mode: 0o600 });
+  }
+} catch { membraneKey = randomBytes(32).toString("hex"); }
+const membraneTag = (v) => createHmac("sha256", membraneKey).update(String(v).toLowerCase()).digest("hex").slice(0, 16);
+const seatSessions = new Map(); // slug -> SealSession
+let membraneTerms = [];
+try { membraneTerms = JSON.parse(await readFile(join(root, "board", "membrane-terms.json"), "utf8")); } catch {}
+
+function membraneLog(entry) {
+  const line = JSON.stringify({ ts: new Date().toISOString(), ...entry }) + "\n";
+  import("node:fs/promises").then(({ appendFile }) => appendFile(join(root, "board", "membrane-crossings.jsonl"), line)).catch(() => {});
+}
+
+function sealForCloud(slug, text) {
+  let session = seatSessions.get(slug);
+  if (!session) { session = new SealSession(); seatSessions.set(slug, session); }
+  const spans = detect(text, { terms: membraneTerms });
+  const sealed = session.apply(text, spans);
+  const audit = session.audit(JSON.stringify(sealed));
+  return { sealed, session, spans, audit };
 }
 
 // ---- turn execution --------------------------------------------------------
@@ -151,9 +189,22 @@ const server = createServer(async (req, res) => {
       } else {
         if (!(await teamHealth())) return send(503, { error: "team runtime still starting — retry in a few seconds" });
         const sessionId = boardState.sessions[slug];
-        result = await sdkTurn(slug, text + PLAIN_NORM, sessionId);
+        const crossing = sealForCloud(slug, text);
+        if (!crossing.audit.clean) {
+          membraneLog({ event: "blocked", seat: slug, leaks: crossing.audit.leaks });
+          return send(200, { ok: false, error: `membrane blocked this message: ${[...new Set(crossing.audit.leaks)].join(", ")} value(s) would have left the machine. Reword or use the local seat.` });
+        }
+        const membranePrefix = crossing.session.size ? MEMBRANE_NOTE + "\n\n" : "";
+        result = await sdkTurn(slug, membranePrefix + crossing.sealed + PLAIN_NORM, sessionId);
         if (result.sessionId) { boardState.sessions[slug] = result.sessionId; saveState(); }
-        if (result.reply) Object.assign(result, extractPlain(result.reply));
+        if (result.reply) {
+          result.reply = crossing.session.unseal(result.reply);
+          Object.assign(result, extractPlain(result.reply));
+        }
+        if (crossing.session.size) {
+          result.sealed = { withheld: { ...crossing.session.counts }, total: crossing.session.size };
+          membraneLog({ event: "crossing", seat: slug, withheld: crossing.session.counts, total: crossing.session.size, tags: crossing.session.values().map((v) => ({ type: v.type, tag: membraneTag(v.value) })), outboundSha256: createHmac("sha256", membraneKey).update(JSON.stringify(crossing.sealed)).digest("hex").slice(0, 24) });
+        }
       }
       return send(result.ok === false && result.error ? 200 : 200, result);
     }

@@ -5,3 +5,5 @@ board/media/*.webm
 !board/media/session-cio-first-mission.webm
 *.log
 team/*/.agent-serve/
+board/.membrane-key
+board/membrane-crossings.jsonl
