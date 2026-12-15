@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Boardroom</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<aside id="rail">
+  <div class="rail-head">
+    <div class="mark">◉</div>
+    <div>
+      <div class="rail-title">Boardroom</div>
+      <div class="rail-sub" id="runtime-state">assembling…</div>
+    </div>
+  </div>
+  <div id="seats"></div>
+  <div class="rail-foot">
+    <span id="addressing-label">addressing: no one</span>
+  </div>
+</aside>
+
+<main id="main">
+  <section id="table-wrap">
+    <div class="pane-head">
+      <span>The table</span>
+      <span class="hint">drag cards · double-click empty space to pin a note</span>
+    </div>
+    <div id="table"></div>
+  </section>
+
+  <section id="convo-wrap">
+    <div class="pane-head">
+      <span>The conversation</span>
+      <span class="hint">click seats to address them · replies pin to the table</span>
+    </div>
+    <div id="convo"></div>
+    <div id="composer">
+      <textarea id="input" rows="2" placeholder="Address the board… (Enter to send, Shift+Enter for newline)"></textarea>
+      <button id="send">Put it on the table</button>
+    </div>
+  </section>
+</main>
+
+<aside id="stage" class="hidden">
+  <div class="stage-tabs">
+    <button class="stage-tab active" data-tab="camera">agent camera</button>
+    <button class="stage-tab" data-tab="factory">factory live</button>
+    <button class="stage-tab" data-tab="footage">footage</button>
+    <button id="stage-close" title="close">×</button>
+  </div>
+  <div id="pane-camera" class="stage-pane active">
+    <div class="camera-note">the control plane browser — what the agents see and touch, live. every session records.</div>
+    <img id="camera-feed" alt="agent camera" />
+    <div class="camera-controls">
+      <button id="record-stop">stop &amp; keep footage</button>
+      <span id="camera-status"></span>
+    </div>
+  </div>
+  <div id="pane-factory" class="stage-pane">
+    <iframe id="factory-frame" src="http://127.0.0.1:4387/" title="factory"></iframe>
+  </div>
+  <div id="pane-footage" class="stage-pane">
+    <div id="footage-list"></div>
+  </div>
+</aside>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

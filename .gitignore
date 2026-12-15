@@ -1,0 +1,4 @@
+node_modules/
+board/state.json
+board/media/*.webm
+*.log

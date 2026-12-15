@@ -1,0 +1,16 @@
+{
+  "sessionId": "ses_24510384402610a2d24406e4",
+  "channelId": "http",
+  "mode": "chat",
+  "purpose": "live",
+  "continuationKey": "evt:936dbaeb0cd2808da2f61e597758e722",
+  "auth": {
+    "authenticator": "allow-all",
+    "principalId": "anonymous",
+    "principalType": "user"
+  },
+  "sdkAgentId": "ses_24510384402610a2d24406e4",
+  "turnCount": 1,
+  "createdAt": "2026-12-15T02:38:34.058Z",
+  "updatedAt": "2026-12-15T02:38:46.447Z"
+}
