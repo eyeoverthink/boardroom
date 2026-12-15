@@ -347,3 +347,25 @@ THE FUSION, in build order:
 SCAR TISSUE HONORED: "never claim a name you were not given" — identity
 is cryptographic BECAUSE a hallucinated identity caused a real failure.
 protocols, not patches.
+
+## IDENTITY FUSION — COMPLETE (December 15, agentic-os, 59/59)
+
+all four slices built and attack-proven:
+1. per-agent Ed25519 identity — fx- derivation exact per v13, keys never
+   committed, spoofing refuses loudly, negative controls mandatory
+2. generational lineage — intrinsic ancestry seals, order-independent
+   multi-parent, exact partition, crash orphans report honest gaps.
+   attack suite caught generation-inflation slipping seal check — fixed:
+   every claimed field must reconstruct, not one hash inside the record
+3. signed inter-agent bus — hash-chained per sender, fork detection
+   intrinsic, adversary model is direct database corruption. attack
+   suite caught the void-recipient flaw: keys mint on demand, so
+   registration is existence — no messages into the void
+4. agency gate — VERIFIED needs positive AND negative control, BLOCKED
+   is a passing outcome, cert ladder resets on INVALID but never
+   punishes honesty
+
+what remains open: network transport for the bus, cert-level policy
+enforcement (what levels PERMIT), per-agent signing of process
+submissions (kernel enforcement), lineage integration into process
+rows at submission time, the Academy as officer examination ceremony.
