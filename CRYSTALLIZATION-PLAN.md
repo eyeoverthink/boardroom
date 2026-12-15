@@ -415,3 +415,30 @@ to zero-seeded mask. the curve IS what proved the harness honest.
 integration path (open): skill lattice serializes programs through
 crystals; seeds become damage-proof printable artifacts; resurrection
 gains a floor that survives physical-world corruption.
+
+## THE CAPSTONE (December 15 — agentic-os resurrect.mjs + continuity.test)
+
+the unified resurrection ritual exists and is attack-proven:
+frame (wasmcapsule) -> transport (bus artifact) -> execution-verified
+reception -> RESTORE with niles ordering. one continuous machine.
+
+the ordering, visible in the ritual's own evidence chain:
+  execution-verify -> digest-verify -> write -> write-verify
+
+attack-proven properties (7/7 ritual + 1/1 end-to-end):
+- tampered file bytes: ABORT before any write — nothing half-applies
+- tampered capsule payload: dies at execution verification, BEFORE digests
+- pre-existing state survives an aborted ritual byte-exact
+- path traversal is a refusal, never a write
+- dry run verifies all, writes nothing
+- cross-node passage: archivist -> heir, skill + config byte-exact
+
+the bus enforced its own doctrine during the build: self-messages refused
+("a message to self is a memory write") — the artifact MUST cross between
+nodes, which is the true continuity vision anyway. the membrane teaches.
+
+honest limits kept honest: base64 inflation in the bundle format (fine
+for crystals/skills — the artifact classes this ritual exists to carry),
+tmp+rename per file (cross-file crash atomicity best-effort, documented
+not claimed). large-brain continuity: chunk into multi-capsule fleets,
+each capsule independently verified — design obvious, open.
