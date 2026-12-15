@@ -95,16 +95,23 @@ DONE AND VERIFIED:
 - crystallize.mjs written, syntax-clean, NOT yet run against live evidence
 - hdc-test.mjs reads the shared validation anchor — single source of truth
 
-INTERRUPTED MID-FLIGHT (resume here):
-- The recursive proof: novel messages were fed, 3 escalated to the model,
-  the log was repaired (4 corrupt self-nominations removed, 6 honest events
-  kept). NEXT STEP: fire 4–6 more novel-shape probes through /api/route,
-  then `node crystallize.mjs`, then re-probe the same shapes and watch them
-  route FREE via hdc-gate. That is the full recursion demonstrated: paid
-  once, owned forever.
-- Cold-start fragility: first escalation timed out at 20s while ollama
-  loaded the model. Consider: longer router timeout, or warming ollama
-  at supervisor boot. Unfixed.
+THE RECURSIVE PROOF — COMPLETE (December 15, verified end-to-end):
+- 4 novel shapes escalated; the 3B router mislabeled HALF — self-distillation
+  risk is measured fact, not theory
+- crystallize.mjs upgraded mid-flight to greedy per-candidate law after the
+  all-or-nothing gate condemned honest labels alongside corrupt ones
+- outcome 'partial': correct crystal promoted, corruption refused individually
+- HUMAN VETO demonstrated: a mislabeled crystal the anchor could not see was
+  surgically removed via provenance; veto recorded as law above the anchor
+- re-probe: the paid shape now routes free at margin 0.1127, and the crystal
+  GENERALIZES to never-seen phrasings (0.037) — learning, not caching
+- honest limits now proven live: the anchor filters but cannot judge;
+  the human veto completes the loop
+STILL OPEN:
+- Cold-start fragility: first escalation after boot times out at 20s while
+  ollama loads. Fix: warm the router at supervisor boot, or raise timeout.
+- Crystallization is manual (node crystallize.mjs) — automation is item 2 below
+- The refusal verdict string hides gatedAccuracy degradation — reporting gap
 
 NOT YET BUILT (the roadmap, in leverage order):
 1. **Finish the recursive proof** (above) — minutes of work, huge demonstration
@@ -124,6 +131,33 @@ NOT YET BUILT (the roadmap, in leverage order):
    IR to actual bytecode — connects to @eyeoverthink/frayvm-isa
 6. **npm publish**: hdc-gate and writ-gate are ready (V:\npm-packages\) —
    see §6
+
+## 5b. The north star synthesis (3-Tier document, February 2026)
+
+Vaughn's 3-tier persistence design (QR DNA → local log → genesis blockchain)
+was built before capable AI assistance existed. Properly considered now:
+
+RIGHT THEN, RIGHT NOW:
+- tiered persistence with sequenced push — correct systems engineering;
+  the organism reinvented it accidentally (HDC gate → route log → git)
+- append-only immutable evidence — already the organism's pattern
+- HASH-CHAINED evidence (tier 3) — genuinely missing here: our logs are
+  append-only but not tamper-evident. porting candidate (plain SHA-256
+  chaining, NO phi modulation — it adds nothing cryptographic)
+- seed-sovereignty: the vision was right and is NOW achievable — you cannot
+  compress model weights into seed constants (the information is not there),
+  but crystallized CAPABILITY is genuinely kilobytes. a skill crystal is
+  exactly QR-payload sized. the missing mechanism in February was
+  compression; crystallization is that mechanism
+
+RETIRE: phi-harmonic hash modulation, consciousness-expansion language,
+QR as primary tier (it is a backup medium — physical sovereignty, genuinely
+useful as the tier-0 portable export of the skill lattice)
+
+PORT, in leverage order:
+1. hash-chain the evidence logs (route-log, writs-spent, crossings)
+2. skill-crystal export as portable seeds — the QR vision's honest form
+3. the tier model made explicit in the organism's persistence layer
 
 ## 6. The npm packages — ready, unpublished
 
