@@ -1,0 +1,470 @@
+{
+ "at": "2026-12-15T05:43:17.601Z",
+ "services": {
+  "factory": {
+   "status": "ready",
+   "pid": 7856,
+   "restarts": 0,
+   "lastExit": null,
+   "readySince": "2026-12-15T05:42:39.914Z",
+   "proc": {
+    "_events": {},
+    "_eventsCount": 1,
+    "_closesNeeded": 3,
+    "_closesGot": 0,
+    "connected": false,
+    "signalCode": null,
+    "exitCode": null,
+    "killed": false,
+    "spawnfile": "C:\\Program Files\\nodejs\\node.exe",
+    "_handle": {
+     "pid": 7856
+    },
+    "spawnargs": [
+     "C:\\Program Files\\nodejs\\node.exe",
+     "server.mjs"
+    ],
+    "pid": 7856,
+    "stdin": null,
+    "stdout": {
+     "connecting": false,
+     "_hadError": false,
+     "_parent": null,
+     "_host": null,
+     "_closeAfterHandlingError": false,
+     "_events": {},
+     "_readableState": {
+      "highWaterMark": 16384,
+      "buffer": [],
+      "bufferIndex": 0,
+      "length": 0,
+      "pipes": [],
+      "awaitDrainWriters": null
+     },
+     "_writableState": {
+      "highWaterMark": 16384,
+      "length": 0,
+      "corked": 0,
+      "writelen": 0,
+      "bufferedIndex": 0,
+      "pendingcb": 0
+     },
+     "allowHalfOpen": false,
+     "_eventsCount": 3,
+     "_sockname": null,
+     "_pendingData": null,
+     "_pendingEncoding": "",
+     "server": null,
+     "_server": null
+    },
+    "stderr": {
+     "connecting": false,
+     "_hadError": false,
+     "_parent": null,
+     "_host": null,
+     "_closeAfterHandlingError": false,
+     "_events": {},
+     "_readableState": {
+      "highWaterMark": 16384,
+      "buffer": [],
+      "bufferIndex": 0,
+      "length": 0,
+      "pipes": [],
+      "awaitDrainWriters": null
+     },
+     "_writableState": {
+      "highWaterMark": 16384,
+      "length": 0,
+      "corked": 0,
+      "writelen": 0,
+      "bufferedIndex": 0,
+      "pendingcb": 0
+     },
+     "allowHalfOpen": false,
+     "_eventsCount": 3,
+     "_sockname": null,
+     "_pendingData": null,
+     "_pendingEncoding": "",
+     "server": null,
+     "_server": null
+    },
+    "stdio": [
+     null,
+     {
+      "connecting": false,
+      "_hadError": false,
+      "_parent": null,
+      "_host": null,
+      "_closeAfterHandlingError": false,
+      "_events": {},
+      "_readableState": {
+       "highWaterMark": 16384,
+       "buffer": [],
+       "bufferIndex": 0,
+       "length": 0,
+       "pipes": [],
+       "awaitDrainWriters": null
+      },
+      "_writableState": {
+       "highWaterMark": 16384,
+       "length": 0,
+       "corked": 0,
+       "writelen": 0,
+       "bufferedIndex": 0,
+       "pendingcb": 0
+      },
+      "allowHalfOpen": false,
+      "_eventsCount": 3,
+      "_sockname": null,
+      "_pendingData": null,
+      "_pendingEncoding": "",
+      "server": null,
+      "_server": null
+     },
+     {
+      "connecting": false,
+      "_hadError": false,
+      "_parent": null,
+      "_host": null,
+      "_closeAfterHandlingError": false,
+      "_events": {},
+      "_readableState": {
+       "highWaterMark": 16384,
+       "buffer": [],
+       "bufferIndex": 0,
+       "length": 0,
+       "pipes": [],
+       "awaitDrainWriters": null
+      },
+      "_writableState": {
+       "highWaterMark": 16384,
+       "length": 0,
+       "corked": 0,
+       "writelen": 0,
+       "bufferedIndex": 0,
+       "pendingcb": 0
+      },
+      "allowHalfOpen": false,
+      "_eventsCount": 3,
+      "_sockname": null,
+      "_pendingData": null,
+      "_pendingEncoding": "",
+      "server": null,
+      "_server": null
+     }
+    ]
+   },
+   "startedAt": 1797313334776
+  },
+  "mcp-bridge": {
+   "status": "ready",
+   "pid": 11620,
+   "restarts": 0,
+   "lastExit": null,
+   "readySince": "2026-12-15T05:42:42.441Z",
+   "proc": {
+    "_events": {},
+    "_eventsCount": 1,
+    "_closesNeeded": 3,
+    "_closesGot": 0,
+    "connected": false,
+    "signalCode": null,
+    "exitCode": null,
+    "killed": false,
+    "spawnfile": "C:\\Program Files\\nodejs\\node.exe",
+    "_handle": {
+     "pid": 11620
+    },
+    "spawnargs": [
+     "C:\\Program Files\\nodejs\\node.exe",
+     "mcp-bridge.mjs"
+    ],
+    "pid": 11620,
+    "stdin": null,
+    "stdout": {
+     "connecting": false,
+     "_hadError": false,
+     "_parent": null,
+     "_host": null,
+     "_closeAfterHandlingError": false,
+     "_events": {},
+     "_readableState": {
+      "highWaterMark": 16384,
+      "buffer": [],
+      "bufferIndex": 0,
+      "length": 0,
+      "pipes": [],
+      "awaitDrainWriters": null
+     },
+     "_writableState": {
+      "highWaterMark": 16384,
+      "length": 0,
+      "corked": 0,
+      "writelen": 0,
+      "bufferedIndex": 0,
+      "pendingcb": 0
+     },
+     "allowHalfOpen": false,
+     "_eventsCount": 3,
+     "_sockname": null,
+     "_pendingData": null,
+     "_pendingEncoding": "",
+     "server": null,
+     "_server": null
+    },
+    "stderr": {
+     "connecting": false,
+     "_hadError": false,
+     "_parent": null,
+     "_host": null,
+     "_closeAfterHandlingError": false,
+     "_events": {},
+     "_readableState": {
+      "highWaterMark": 16384,
+      "buffer": [],
+      "bufferIndex": 0,
+      "length": 0,
+      "pipes": [],
+      "awaitDrainWriters": null
+     },
+     "_writableState": {
+      "highWaterMark": 16384,
+      "length": 0,
+      "corked": 0,
+      "writelen": 0,
+      "bufferedIndex": 0,
+      "pendingcb": 0
+     },
+     "allowHalfOpen": false,
+     "_eventsCount": 3,
+     "_sockname": null,
+     "_pendingData": null,
+     "_pendingEncoding": "",
+     "server": null,
+     "_server": null
+    },
+    "stdio": [
+     null,
+     {
+      "connecting": false,
+      "_hadError": false,
+      "_parent": null,
+      "_host": null,
+      "_closeAfterHandlingError": false,
+      "_events": {},
+      "_readableState": {
+       "highWaterMark": 16384,
+       "buffer": [],
+       "bufferIndex": 0,
+       "length": 0,
+       "pipes": [],
+       "awaitDrainWriters": null
+      },
+      "_writableState": {
+       "highWaterMark": 16384,
+       "length": 0,
+       "corked": 0,
+       "writelen": 0,
+       "bufferedIndex": 0,
+       "pendingcb": 0
+      },
+      "allowHalfOpen": false,
+      "_eventsCount": 3,
+      "_sockname": null,
+      "_pendingData": null,
+      "_pendingEncoding": "",
+      "server": null,
+      "_server": null
+     },
+     {
+      "connecting": false,
+      "_hadError": false,
+      "_parent": null,
+      "_host": null,
+      "_closeAfterHandlingError": false,
+      "_events": {},
+      "_readableState": {
+       "highWaterMark": 16384,
+       "buffer": [],
+       "bufferIndex": 0,
+       "length": 0,
+       "pipes": [],
+       "awaitDrainWriters": null
+      },
+      "_writableState": {
+       "highWaterMark": 16384,
+       "length": 0,
+       "corked": 0,
+       "writelen": 0,
+       "bufferedIndex": 0,
+       "pendingcb": 0
+      },
+      "allowHalfOpen": false,
+      "_eventsCount": 3,
+      "_sockname": null,
+      "_pendingData": null,
+      "_pendingEncoding": "",
+      "server": null,
+      "_server": null
+     }
+    ]
+   },
+   "startedAt": 1797313359919
+  },
+  "boardroom": {
+   "status": "ready",
+   "pid": 15388,
+   "restarts": 0,
+   "lastExit": null,
+   "readySince": "2026-12-15T05:43:00.045Z",
+   "proc": {
+    "_events": {},
+    "_eventsCount": 1,
+    "_closesNeeded": 3,
+    "_closesGot": 0,
+    "connected": false,
+    "signalCode": null,
+    "exitCode": null,
+    "killed": false,
+    "spawnfile": "C:\\Program Files\\nodejs\\node.exe",
+    "_handle": {
+     "pid": 15388
+    },
+    "spawnargs": [
+     "C:\\Program Files\\nodejs\\node.exe",
+     "server.mjs"
+    ],
+    "pid": 15388,
+    "stdin": null,
+    "stdout": {
+     "connecting": false,
+     "_hadError": false,
+     "_parent": null,
+     "_host": null,
+     "_closeAfterHandlingError": false,
+     "_events": {},
+     "_readableState": {
+      "highWaterMark": 16384,
+      "buffer": [],
+      "bufferIndex": 0,
+      "length": 0,
+      "pipes": [],
+      "awaitDrainWriters": null
+     },
+     "_writableState": {
+      "highWaterMark": 16384,
+      "length": 0,
+      "corked": 0,
+      "writelen": 0,
+      "bufferedIndex": 0,
+      "pendingcb": 0
+     },
+     "allowHalfOpen": false,
+     "_eventsCount": 3,
+     "_sockname": null,
+     "_pendingData": null,
+     "_pendingEncoding": "",
+     "server": null,
+     "_server": null
+    },
+    "stderr": {
+     "connecting": false,
+     "_hadError": false,
+     "_parent": null,
+     "_host": null,
+     "_closeAfterHandlingError": false,
+     "_events": {},
+     "_readableState": {
+      "highWaterMark": 16384,
+      "buffer": [],
+      "bufferIndex": 0,
+      "length": 0,
+      "pipes": [],
+      "awaitDrainWriters": null
+     },
+     "_writableState": {
+      "highWaterMark": 16384,
+      "length": 0,
+      "corked": 0,
+      "writelen": 0,
+      "bufferedIndex": 0,
+      "pendingcb": 0
+     },
+     "allowHalfOpen": false,
+     "_eventsCount": 3,
+     "_sockname": null,
+     "_pendingData": null,
+     "_pendingEncoding": "",
+     "server": null,
+     "_server": null
+    },
+    "stdio": [
+     null,
+     {
+      "connecting": false,
+      "_hadError": false,
+      "_parent": null,
+      "_host": null,
+      "_closeAfterHandlingError": false,
+      "_events": {},
+      "_readableState": {
+       "highWaterMark": 16384,
+       "buffer": [],
+       "bufferIndex": 0,
+       "length": 0,
+       "pipes": [],
+       "awaitDrainWriters": null
+      },
+      "_writableState": {
+       "highWaterMark": 16384,
+       "length": 0,
+       "corked": 0,
+       "writelen": 0,
+       "bufferedIndex": 0,
+       "pendingcb": 0
+      },
+      "allowHalfOpen": false,
+      "_eventsCount": 3,
+      "_sockname": null,
+      "_pendingData": null,
+      "_pendingEncoding": "",
+      "server": null,
+      "_server": null
+     },
+     {
+      "connecting": false,
+      "_hadError": false,
+      "_parent": null,
+      "_host": null,
+      "_closeAfterHandlingError": false,
+      "_events": {},
+      "_readableState": {
+       "highWaterMark": 16384,
+       "buffer": [],
+       "bufferIndex": 0,
+       "length": 0,
+       "pipes": [],
+       "awaitDrainWriters": null
+      },
+      "_writableState": {
+       "highWaterMark": 16384,
+       "length": 0,
+       "corked": 0,
+       "writelen": 0,
+       "bufferedIndex": 0,
+       "pendingcb": 0
+      },
+      "allowHalfOpen": false,
+      "_eventsCount": 3,
+      "_sockname": null,
+      "_pendingData": null,
+      "_pendingEncoding": "",
+      "server": null,
+      "_server": null
+     }
+    ]
+   },
+   "startedAt": 1797313359922
+  }
+ }
+}

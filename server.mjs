@@ -48,6 +48,21 @@ async function teamHealth() {
     return r.ok;
   } catch { return false; }
 }
+// readiness is stronger than health: the runtime answers AND every cloud seat
+// is enumerated. Health alone races the boot — the HTTP listener comes up
+// before seats finish loading, which is exactly the failure that made turns
+// vanish into 503s during early sessions.
+async function teamReady() {
+  try {
+    const r = await fetch(`${TEAM_BASE}/v1/health`, { signal: AbortSignal.timeout(2500) });
+    if (!r.ok) return { ready: false, why: "runtime not answering" };
+    const body = await r.json().catch(() => ({}));
+    const txt = JSON.stringify(body);
+    const missing = config.seats.filter((s) => s.kind !== "ollama" && !txt.includes(s.slug)).map((s) => s.slug);
+    if (missing.length) return { ready: false, why: "seats still loading: " + missing.join(", ") };
+    return { ready: true };
+  } catch { return { ready: false, why: "runtime not answering" }; }
+}
 
 
 // ---- privacy membrane: seal what crosses to cloud inference -------------------
@@ -244,8 +259,9 @@ const server = createServer(async (req, res) => {
       if (!seat || !text) return send(400, { error: "unknown seat or empty text" });
       if (!text.trim()) return send(400, { error: "empty text" });
       ensureTeam();
-      if (seat.kind !== "ollama" && !(await teamHealth())) {
-        return send(503, { error: "team runtime still starting — retry in a few seconds" });
+      if (seat.kind !== "ollama") {
+        const rd = await teamReady();
+        if (!rd.ready) return send(503, { error: "team runtime not ready — " + rd.why + ". retry in a few seconds" });
       }
       const turnId = randomBytes(8).toString("hex");
       const rec = { id: turnId, seat: slug, status: "running", createdAt: new Date().toISOString(), text: text.slice(0, 500) };
@@ -263,6 +279,10 @@ const server = createServer(async (req, res) => {
         const rec = JSON.parse(await readFile(join(root, "board", "turns", id + ".json"), "utf8"));
         return send(200, rec);
       } catch { return send(404, { error: "unknown turn" }); }
+    }
+    if (url.pathname === "/api/ready" && req.method === "GET") {
+      const rd = await teamReady();
+      return send(rd.ready ? 200 : 503, rd);
     }
     if (url.pathname === "/api/inflight" && req.method === "GET") {
       return send(200, { inflight: boardState.inflight || {} });
