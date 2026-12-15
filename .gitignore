@@ -7,3 +7,4 @@ board/media/*.webm
 team/*/.agent-serve/
 board/.membrane-key
 board/membrane-crossings.jsonl
+board/turns/
