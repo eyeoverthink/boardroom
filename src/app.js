@@ -157,7 +157,8 @@ async function send() {
   await Promise.all(targets.map(async (seat) => {
     try {
       const hist = state.history[seat.slug] || [];
-      const result = await api("/api/turn", { seat: seat.slug, text, history: hist });
+      const posted = await api("/api/turn", { seat: seat.slug, text, history: hist });
+      const result = posted.turnId ? await pollTurn(posted.turnId) : posted;
       clearTyping();
       if (result.error && !result.reply) {
         addMsg(seat.name, result.error, { error: true, color: seat.color, ms: result.ms });
@@ -180,6 +181,44 @@ async function send() {
 }
 
 // ---- the table -------------------------------------------------------------
+
+async function pollTurn(turnId) {
+  for (;;) {
+    await new Promise((r) => setTimeout(r, 2500));
+    try {
+      const rec = await fetch("/api/turns/" + turnId).then((r) => r.json());
+      if (rec.status === "done" || rec.status === "error") return rec;
+    } catch {}
+  }
+}
+
+// reattach to turns that were still running when the page last reloaded —
+// results are on disk server-side; nothing is lost by closing the tab
+async function reattachInflight() {
+  for (let i = 0; i < 20 && !state.seats.length; i++) await new Promise((r) => setTimeout(r, 250));
+  try {
+    const { inflight } = await fetch("/api/inflight").then((r) => r.json());
+    for (const [slug, turnId] of Object.entries(inflight || {})) {
+      const seat = state.seats.find((x) => x.slug === slug);
+      if (!seat) continue;
+      state.busy.add(slug);
+      renderSeats();
+      addTyping(seat.name);
+      pollTurn(turnId).then((result) => {
+        clearTyping();
+        if (result.error && !result.reply) {
+          addMsg(seat.name, result.error, { error: true, color: seat.color, ms: result.ms });
+        } else {
+          addMsg(seat.name, result.reply, { color: seat.color, ms: result.ms, who: seat.name, plain: result.plain });
+        }
+        state.busy.delete(slug);
+        clearTyping();
+        renderSeats();
+      });
+    }
+  } catch {}
+}
+
 async function loadBoard() {
   const data = await api("/api/board");
   state.cards = data.cards || [];
@@ -285,6 +324,7 @@ $("input").addEventListener("keydown", (e) => {
 });
 loadSeats();
 loadBoard();
+reattachInflight();
 renderAddressing();
 window.addEventListener("resize", renderCards);
 

@@ -164,6 +164,67 @@ function extractPlain(reply) {
 }
 
 // ---- http ------------------------------------------------------------------
+
+// ---- persistent turns: results survive client disconnects and server crashes
+const TURNS_DIR = join(root, "board", "turns");
+async function writeTurn(rec) {
+  await mkdir(TURNS_DIR, { recursive: true });
+  await writeFile(join(TURNS_DIR, rec.id + ".json"), JSON.stringify(rec, null, 1));
+}
+async function reapOrphanedTurns() {
+  try {
+    const { readdir } = await import("node:fs/promises");
+    for (const f of await readdir(TURNS_DIR)) {
+      if (!f.endsWith(".json")) continue;
+      try {
+        const rec = JSON.parse(await readFile(join(TURNS_DIR, f), "utf8"));
+        if (rec.status === "running") {
+          rec.status = "error";
+          rec.error = "the server restarted mid-turn — nothing was lost on disk, but this turn died with the old process. ask again.";
+          rec.orphaned = true;
+          await writeFile(join(TURNS_DIR, f), JSON.stringify(rec, null, 1));
+        }
+      } catch {}
+    }
+  } catch {}
+}
+async function runTurn(seat, slug, text, history, turnId) {
+  const rec = { id: turnId, seat: slug, status: "running" };
+  try {
+    let result;
+    if (seat.kind === "ollama") {
+      result = await wildcardTurn(seat, text, Array.isArray(history) ? history : []);
+    } else {
+      const sessionId = boardState.sessions[slug];
+      const crossing = sealForCloud(slug, text);
+      if (!crossing.audit.clean) {
+        membraneLog({ event: "blocked", seat: slug, leaks: crossing.audit.leaks });
+        result = { ok: false, error: `membrane blocked this message: ${[...new Set(crossing.audit.leaks)].join(", ")} value(s) would have left the machine. Reword or use the local seat.` };
+      } else {
+        const membranePrefix = crossing.session.size ? MEMBRANE_NOTE + "\n\n" : "";
+        result = await sdkTurn(slug, membranePrefix + crossing.sealed + PLAIN_NORM, sessionId);
+        if (result.sessionId) { boardState.sessions[slug] = result.sessionId; saveState(); }
+        if (result.reply) {
+          result.reply = crossing.session.unseal(result.reply);
+          Object.assign(result, extractPlain(result.reply));
+        }
+        if (crossing.session.size) {
+          result.sealed = { withheld: { ...crossing.session.counts }, total: crossing.session.size };
+          membraneLog({ event: "crossing", seat: slug, withheld: crossing.session.counts, total: crossing.session.size, tags: crossing.session.values().map((v) => ({ type: v.type, tag: membraneTag(v.value) })), outboundSha256: createHmac("sha256", membraneKey).update(JSON.stringify(crossing.sealed)).digest("hex").slice(0, 24) });
+        }
+      }
+    }
+    Object.assign(rec, result, { status: result.error && !result.reply ? "error" : "done", finishedAt: new Date().toISOString() });
+  } catch (e) {
+    Object.assign(rec, { status: "error", error: String((e && e.message) || e), finishedAt: new Date().toISOString() });
+  }
+  await writeTurn(rec);
+  if (boardState.inflight && boardState.inflight[slug] === turnId) {
+    delete boardState.inflight[slug];
+    saveState();
+  }
+}
+
 const server = createServer(async (req, res) => {
   const url = new URL(req.url, "http://x");
   const send = (code, body, type = "application/json") => {
@@ -183,30 +244,28 @@ const server = createServer(async (req, res) => {
       if (!seat || !text) return send(400, { error: "unknown seat or empty text" });
       if (!text.trim()) return send(400, { error: "empty text" });
       ensureTeam();
-      let result;
-      if (seat.kind === "ollama") {
-        result = await wildcardTurn(seat, text, Array.isArray(history) ? history : []);
-      } else {
-        if (!(await teamHealth())) return send(503, { error: "team runtime still starting — retry in a few seconds" });
-        const sessionId = boardState.sessions[slug];
-        const crossing = sealForCloud(slug, text);
-        if (!crossing.audit.clean) {
-          membraneLog({ event: "blocked", seat: slug, leaks: crossing.audit.leaks });
-          return send(200, { ok: false, error: `membrane blocked this message: ${[...new Set(crossing.audit.leaks)].join(", ")} value(s) would have left the machine. Reword or use the local seat.` });
-        }
-        const membranePrefix = crossing.session.size ? MEMBRANE_NOTE + "\n\n" : "";
-        result = await sdkTurn(slug, membranePrefix + crossing.sealed + PLAIN_NORM, sessionId);
-        if (result.sessionId) { boardState.sessions[slug] = result.sessionId; saveState(); }
-        if (result.reply) {
-          result.reply = crossing.session.unseal(result.reply);
-          Object.assign(result, extractPlain(result.reply));
-        }
-        if (crossing.session.size) {
-          result.sealed = { withheld: { ...crossing.session.counts }, total: crossing.session.size };
-          membraneLog({ event: "crossing", seat: slug, withheld: crossing.session.counts, total: crossing.session.size, tags: crossing.session.values().map((v) => ({ type: v.type, tag: membraneTag(v.value) })), outboundSha256: createHmac("sha256", membraneKey).update(JSON.stringify(crossing.sealed)).digest("hex").slice(0, 24) });
-        }
+      if (seat.kind !== "ollama" && !(await teamHealth())) {
+        return send(503, { error: "team runtime still starting — retry in a few seconds" });
       }
-      return send(result.ok === false && result.error ? 200 : 200, result);
+      const turnId = randomBytes(8).toString("hex");
+      const rec = { id: turnId, seat: slug, status: "running", createdAt: new Date().toISOString(), text: text.slice(0, 500) };
+      await writeTurn(rec);
+      boardState.inflight = boardState.inflight || {};
+      boardState.inflight[slug] = turnId;
+      saveState();
+      // async: the turn outlives this HTTP response — results persist to disk
+      runTurn(seat, slug, text, history, turnId).catch(() => {});
+      return send(202, { turnId, status: "running" });
+    }
+    if (url.pathname.startsWith("/api/turns/") && req.method === "GET") {
+      const id = url.pathname.slice("/api/turns/".length).replace(/[^a-f0-9]/g, "");
+      try {
+        const rec = JSON.parse(await readFile(join(root, "board", "turns", id + ".json"), "utf8"));
+        return send(200, rec);
+      } catch { return send(404, { error: "unknown turn" }); }
+    }
+    if (url.pathname === "/api/inflight" && req.method === "GET") {
+      return send(200, { inflight: boardState.inflight || {} });
     }
     if (url.pathname === "/api/debug-health") {
       const h = await teamHealth();
@@ -277,6 +336,7 @@ const server = createServer(async (req, res) => {
 });
 
 server.listen(PORT, "127.0.0.1", async () => {
+reapOrphanedTurns();
   console.log(`boardroom at http://127.0.0.1:${PORT}`);
   ensureTeam();
   if (await teamHealth()) console.log("team runtime already up");
