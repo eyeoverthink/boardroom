@@ -369,3 +369,20 @@ what remains open: network transport for the bus, cert-level policy
 enforcement (what levels PERMIT), per-agent signing of process
 submissions (kernel enforcement), lineage integration into process
 rows at submission time, the Academy as officer examination ceremony.
+
+## the first cascade ascent (December 15 — plasmid, attack-proven)
+
+the ouroboros cascade demonstrated end-to-end on one artifact:
+plasmid WASM emitter (object) → byte-exact JS component → bus artifact
+tool → composed persistent workflow. every transition carries acceptance
+evidence; every attack rejects loudly. key discoveries:
+- verify_tag recomputes FNV INSIDE the wasm: the artifact performs its
+  own proof. the medium is the verification.
+- the upstream plasmid CLI tags with truncated sha256 while verify_tag
+  checks fnv — every CLI-framed capsule failed its own self-proof.
+  caught by execution, not inspection. fixed in the port (fnv1a).
+- zero-import instantiation: the sandbox is the ISA itself, not policy.
+
+remaining cascade rungs, honestly open: skill crystallization of capsule
+usage patterns, automation (scheduled capsule exchange), the academy as
+officer examination, network transport for inter-node artifact exchange.
