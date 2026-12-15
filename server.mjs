@@ -4,11 +4,12 @@
 // CLI for turns so session continuity is handled by the runtime, not reimplemented.
 import { controlPlane } from "./control-plane.mjs";
 import { detect, SealSession, MEMBRANE_NOTE } from "./membrane.mjs";
+import { trainPrototypes, classify } from "./hdc.mjs";
 import { createHmac, randomBytes } from "node:crypto";
 import { createServer } from "node:http";
 import { spawn } from "node:child_process";
 import { readFile, writeFile, mkdir } from "node:fs/promises";
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join, extname, normalize } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -64,6 +65,18 @@ async function teamReady() {
   } catch { return { ready: false, why: "runtime not answering" }; }
 }
 
+
+// ---- HDC routing gate: the cheap deterministic layer proposes ------------------
+// Prototypes trained from team/hdc-training.json. High-margin classifications
+// route free; close calls escalate to the model router. The margin gate is the
+// honest measure — it reports exactly when it does not know.
+let hdcPrototypes = null;
+try {
+  const training = JSON.parse(readFileSync(join(root, "team", "hdc-training.json"), "utf8"));
+  hdcPrototypes = trainPrototypes(training);
+} catch (e) {
+  console.error('hdc training failed to load — the gate is off and every routing costs a model call:', String((e && e.message) || e).slice(0, 120));
+}
 
 // ---- privacy membrane: seal what crosses to cloud inference -------------------
 // Per-seat persistent sessions keep placeholders stable across a conversation
@@ -312,6 +325,15 @@ const server = createServer(async (req, res) => {
     if (url.pathname === "/api/route" && req.method === "POST") {
       const { text } = await readBody();
       if (!text || !text.trim()) return send(400, { error: "empty text" });
+      // the HDC gate: milliseconds, zero cost. margin >= 0.02 routes free.
+      if (hdcPrototypes) {
+        const verdict = classify(hdcPrototypes, text);
+        const seatOk = config.seats.some((s) => s.slug === verdict.cls);
+        if (seatOk && verdict.margin >= 0.02) {
+          return send(200, { routed: true, slug: verdict.cls, via: "hdc-gate", margin: Number(verdict.margin.toFixed(4)), cost: 0 });
+        }
+        // close call — falls through to the model router as arbitrator
+      }
       const wild = config.seats.find((s) => s.kind === "ollama");
       if (!wild) return send(200, { routed: false, why: "no local seat to route with" });
       const seatList = config.seats.map((s) => s.slug + " (" + (s.lane || s.title || "") + ")").join("; ");

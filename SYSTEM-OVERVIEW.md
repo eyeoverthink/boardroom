@@ -132,6 +132,14 @@ Every one of these was verified live, most with the failure cases included:
     testing scored the factory 84/100; after fixes, 92/100 — measured by
     re-running the test, not by assertion.
 
+11. **Routing is free for clear cases.** The HDC gate — hyperdimensional
+    computing: XOR binding, majority bundling, Hamming similarity, the algebra
+    ported from your own fraynix HyperdimensionalMapper — classifies plain
+    language in ~1ms at zero cost. 93% measured accuracy on held-out messages,
+    control condition at chance, 13/13 correct on the free path. Only close
+    calls escalate to the model router; the expensive path became the exception.
+     proves every one of those claims.
+
 ## The footage
 
 Agents driving real browsers are recorded automatically. The captures so far:

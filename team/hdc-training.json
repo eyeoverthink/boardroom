@@ -1,0 +1,67 @@
+{
+ "exec-ceo": [
+  "should we spend money on this",
+  "is this worth building",
+  "what matters most right now",
+  "kill the project or keep going",
+  "pricing decision for the launch",
+  "what should we not build",
+  "is this a good investment",
+  "what is the priority",
+  "should we charge more"
+ ],
+ "exec-cto": [
+  "implement the feature and commit it",
+  "fix the build error in the module",
+  "refactor this function",
+  "the code needs a migration",
+  "write the implementation",
+  "commit these changes properly",
+  "add a new endpoint",
+  "the compile is failing",
+  "build this feature"
+ ],
+ "exec-cio": [
+  "verify this claim with evidence",
+  "audit what actually shipped",
+  "what does the data show",
+  "prove that this works",
+  "check the provenance of this artifact",
+  "is this number real or invented",
+  "show me the evidence",
+  "did the tests really pass",
+  "cite the source"
+ ],
+ "cmo": [
+  "make a poster for the launch",
+  "we need a video ad",
+  "design the campaign assets",
+  "create a shot list for the product film",
+  "the spring creative needs formats",
+  "render a social media image",
+  "commission the crew for artwork",
+  "we need visual content",
+  "make an advertisement"
+ ],
+ "maintenance": [
+  "the website keeps freezing",
+  "something is broken in the pipeline",
+  "the service crashed again",
+  "diagnose why this fails",
+  "the database migration errored",
+  "nothing loads after the update",
+  "it stopped working",
+  "the page is blank",
+  "why is this broken"
+ ],
+ "wildcard": [
+  "give me the honest truth",
+  "what is everyone missing",
+  "the contrarian take",
+  "challenge my assumptions",
+  "what would you warn me about",
+  "be brutally honest",
+  "play devils advocate",
+  "what am i not seeing"
+ ]
+}
