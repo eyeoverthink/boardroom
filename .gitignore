@@ -8,3 +8,4 @@ team/*/.agent-serve/
 board/.membrane-key
 board/membrane-crossings.jsonl
 board/turns/
+board/supervisor-status.json
