@@ -154,10 +154,26 @@ RETIRE: phi-harmonic hash modulation, consciousness-expansion language,
 QR as primary tier (it is a backup medium — physical sovereignty, genuinely
 useful as the tier-0 portable export of the skill lattice)
 
-PORT, in leverage order:
-1. hash-chain the evidence logs (route-log, writs-spent, crossings)
-2. skill-crystal export as portable seeds — the QR vision's honest form
-3. the tier model made explicit in the organism's persistence layer
+PORT — STATUS AFTER DECEMBER 15 BUILD:
+1. hash-chained evidence — DONE (chainlog.mjs). route-log chained live;
+   verifier at /api/verify-chain; first real catch: crash corruption in a
+   legacy line, quarantined not repaired (repairing evidence is what chains
+   exist to prevent). writs-spent chaining still open.
+2. the executable skill VM — DONE (skillvm.mjs, isa-test 13/13). babel's
+   vision built honestly: skills are PROGRAMS executed by a stack machine
+   (MAX_INSTRUCTIONS loop guard, unknown ops refuse loudly). routing now
+   executes through the VM live with substrate fallback. PARITY is the law:
+   VM decisions identical to direct path across the whole validation set.
+   honest note babel never had: deterministic is not correct — correctness
+   is earned upstream by anchors and vetoes, never by the executor.
+3. portable seed export — DONE (seed.mjs). organism-seed.json: 6.1KB,
+   53 human + crystallized examples, hash-sealed, tamper-evident (verified
+   by injection attack). honestly reported: larger than one QR (2.9KB max)
+   — printable as shards or carried as hash + short-url. capability is
+   small; memory is big; the distinction is the point.
+4. STILL OPEN: chaining for writs-spent + crossings logs, seed import/
+   restore path (export exists; the resurrection ritual does not), explicit
+   tier model documentation, deeper fraynix wiring analysis.
 
 ## 6. The npm packages — ready, unpublished
 

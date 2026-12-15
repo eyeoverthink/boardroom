@@ -139,8 +139,10 @@ export function trainPrototypes(examplesByClass) {
   return protos;
 }
 
-export function classify(protos, text) {
-  const hv = encodeText(text);
+export function classify(protos, text, preEncoded) {
+  // preEncoded: the VM encodes once upstream (ENC_NGRAM) and passes the vector —
+  // encode-once is the difference between an executor and a re-interpreter
+  const hv = preEncoded ?? encodeText(text);
   const scores = [];
   for (const [cls, proto] of protos) {
     scores.push({ cls, score: similarity(hv, proto) });

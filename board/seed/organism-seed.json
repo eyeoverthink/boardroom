@@ -1,0 +1,252 @@
+{
+ "format": "organism-seed/1",
+ "created": "2026-12-15T09:12:37.866Z",
+ "training": {
+  "exec-ceo": [
+   "should we spend money on this",
+   "is this worth building",
+   "what matters most right now",
+   "kill the project or keep going",
+   "pricing decision for the launch",
+   "what should we not build",
+   "is this a good investment",
+   "what is the priority",
+   "should we charge more"
+  ],
+  "exec-cto": [
+   "implement the feature and commit it",
+   "fix the build error in the module",
+   "refactor this function",
+   "the code needs a migration",
+   "write the implementation",
+   "commit these changes properly",
+   "add a new endpoint",
+   "the compile is failing",
+   "build this feature"
+  ],
+  "exec-cio": [
+   "verify this claim with evidence",
+   "audit what actually shipped",
+   "what does the data show",
+   "prove that this works",
+   "check the provenance of this artifact",
+   "is this number real or invented",
+   "show me the evidence",
+   "did the tests really pass",
+   "cite the source"
+  ],
+  "cmo": [
+   "make a poster for the launch",
+   "we need a video ad",
+   "design the campaign assets",
+   "create a shot list for the product film",
+   "the spring creative needs formats",
+   "render a social media image",
+   "commission the crew for artwork",
+   "we need visual content",
+   "make an advertisement",
+   {
+    "text": "put together a thirty second spot for the holiday campaign",
+    "machine": true,
+    "crystallizedAt": "2026-12-15T08:49:15.883Z",
+    "source": "model+gate"
+   }
+  ],
+  "maintenance": [
+   "the website keeps freezing",
+   "something is broken in the pipeline",
+   "the service crashed again",
+   "diagnose why this fails",
+   "the database migration errored",
+   "nothing loads after the update",
+   "it stopped working",
+   "the page is blank",
+   "why is this broken"
+  ],
+  "wildcard": [
+   "give me the honest truth",
+   "what is everyone missing",
+   "the contrarian take",
+   "challenge my assumptions",
+   "what would you warn me about",
+   "be brutally honest",
+   "play devils advocate",
+   "what am i not seeing"
+  ]
+ },
+ "validation": [
+  [
+   "should we pay for ads this month",
+   "exec-ceo"
+  ],
+  [
+   "is this feature worth the cost",
+   "exec-ceo"
+  ],
+  [
+   "implement the fix and commit",
+   "exec-cto"
+  ],
+  [
+   "the function needs rewriting",
+   "exec-cto"
+  ],
+  [
+   "prove the audit numbers are real",
+   "exec-cio"
+  ],
+  [
+   "show me evidence for that claim",
+   "exec-cio"
+  ],
+  [
+   "create a poster for spring",
+   "cmo"
+  ],
+  [
+   "we need video content for the ad",
+   "cmo"
+  ],
+  [
+   "the server keeps crashing",
+   "maintenance"
+  ],
+  [
+   "it freezes when I open the page",
+   "maintenance"
+  ],
+  [
+   "is this worth building at all",
+   "exec-ceo"
+  ],
+  [
+   "fix the broken migration script",
+   "exec-cto"
+  ],
+  [
+   "verify what the vendor claims",
+   "exec-cio"
+  ],
+  [
+   "design assets for the campaign",
+   "cmo"
+  ],
+  [
+   "the pipeline died again last night",
+   "maintenance"
+  ]
+ ],
+ "skills": {
+  "hdc-router": {
+   "id": "hdc-router",
+   "kind": "hdc-classifier",
+   "status": "active",
+   "created": "2026-12-15T08:25:15.449Z",
+   "genesis": true,
+   "title": "routing gate â€” hyperdimensional few-shot classifier",
+   "evidence": {
+    "accuracy": 0.93,
+    "control": "random labels collapse to chance â€” signal is real",
+    "inferenceMs": 0.957,
+    "source": "hdc-test.mjs â€” every number re-runnable",
+    "promotions": [],
+    "rejections": [],
+    "crystallizations": [
+     {
+      "at": "2026-12-15T08:49:15.883Z",
+      "outcome": "partial",
+      "candidatesConsidered": 4,
+      "crystallizedCount": 2,
+      "refusedCount": 2,
+      "crystallized": [
+       {
+        "slug": "exec-cio",
+        "text": "every time i open settings the program just vanishes",
+        "verdict": "crystallized â€” held the anchor"
+       },
+       {
+        "slug": "cmo",
+        "text": "put together a thirty second spot for the holiday campaign",
+        "verdict": "crystallized â€” held the anchor"
+       }
+      ],
+      "refusals": [
+       {
+        "slug": "exec-cto",
+        "text": "the type errors are blocking the release build",
+        "verdict": "refused â€” would degrade the human anchor (13/15 vs 14/15)"
+       },
+       {
+        "slug": "exec-cio",
+        "text": "our biggest competitor just dropped their prices by half",
+        "verdict": "refused â€” would degrade the human anchor (14/15 vs 14/15)"
+       }
+      ],
+      "baseline": {
+       "accuracy": 0.9333333333333333,
+       "correct": 14,
+       "total": 15,
+       "gated": 14,
+       "gatedCorrect": 13,
+       "gatedAccuracy": 0.9285714285714286
+      },
+      "after": {
+       "accuracy": 0.9333333333333333,
+       "correct": 14,
+       "total": 15,
+       "gated": 14,
+       "gatedCorrect": 13,
+       "gatedAccuracy": 0.9285714285714286
+      },
+      "why": "2 examples crystallized against the human anchor (14/15 validation vs baseline 14/15); 2 refused as corruption â€” each example proved itself or burned alone"
+     }
+    ],
+    "humanVetoes": [
+     {
+      "at": "2026-12-15T08:50:00Z",
+      "text": "every time i open settings the program just vanishes",
+      "wasLabeled": "exec-cio",
+      "correctLane": "maintenance",
+      "why": "the 3B router mislabeled a crash report as investigation; the anchor validated it neutral because validation cannot see individual mislabels. human audit outranks the anchor — provenance made the surgery exact.",
+      "lesson": "crystallization is a filter not a judge; the human veto completes the loop"
+     }
+    ]
+   },
+   "usage": {
+    "invocations": 9,
+    "savedCalls": 9,
+    "savedMs": 0
+   },
+   "ir": {
+    "ops": [
+     [
+      "ENC_NGRAM",
+      "input",
+      3
+     ],
+     [
+      "SIMPROT",
+      "*"
+     ],
+     [
+      "MARGIN",
+      0.02
+     ],
+     [
+      "EMIT",
+      "verdict-or-decline"
+     ]
+    ],
+    "note": "op vocabulary is discovered, not designed â€” new ops enter only when crystallized evidence demands them"
+   }
+  }
+ },
+ "manifest": {
+  "seats": 6,
+  "validationPairs": 15,
+  "skillCount": 1,
+  "crystallizedExamples": 1,
+  "humanExamples": 53,
+  "hash": "ce509a54b2498b5a595b54d6d1a154e3c4790b2cff21c0d4f87a26b31adffba2"
+ }
+}

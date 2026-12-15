@@ -11,6 +11,8 @@ import { spawn } from "node:child_process";
 import { readFile, writeFile, mkdir } from "node:fs/promises";
 import { existsSync, readFileSync, appendFileSync, mkdirSync } from "node:fs";
 import { ensureGenesis, loadSkills, recordUse } from "./skills.mjs";
+import { appendChain } from "./chainlog.mjs";
+import { execute, HDC_ROUTE_PROGRAM } from "./skillvm.mjs";
 import { join, extname, normalize } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -86,7 +88,7 @@ const ROUTE_LOG = join(root, "board", "route-log.jsonl");
 mkdirSync(join(root, "board"), { recursive: true });
 function logRoute(entry) {
   try {
-    appendFileSync(ROUTE_LOG, JSON.stringify({ at: new Date().toISOString(), ...entry }) + "\n");
+    appendChain(ROUTE_LOG, { at: new Date().toISOString(), ...entry });
   } catch { /* evidence loss must never break routing itself */ }
 }
 
@@ -340,7 +342,13 @@ const server = createServer(async (req, res) => {
       if (!text || !text.trim()) return send(400, { error: "empty text" });
       // the HDC gate: milliseconds, zero cost. margin >= 0.02 routes free.
       if (hdcPrototypes) {
-        const verdict = classify(hdcPrototypes, text);
+        const vmResult = execute(HDC_ROUTE_PROGRAM, { input: text, protos: hdcPrototypes });
+        const out = vmResult.output || { kind: "error", why: "no emit" };
+        const verdict = out.kind === "error"
+          ? classify(hdcPrototypes, text) // executor faulted — substrate fallback
+          : out.kind === "verdict"
+            ? { cls: out.cls, score: out.score, margin: out.margin, runnerUp: out.runnerUp, viaVM: true }
+            : { cls: (out.near || ""), margin: out.margin ?? 0, declined: true, viaVM: true };
         const seatOk = config.seats.some((s) => s.slug === verdict.cls);
         if (seatOk && verdict.margin >= 0.02) {
           logRoute({ text: text.slice(0, 600), via: "hdc-gate", slug: verdict.cls, margin: Number(verdict.margin.toFixed(4)) });
@@ -384,6 +392,10 @@ const server = createServer(async (req, res) => {
     }
     if (url.pathname === "/api/skills" && req.method === "GET") {
       return send(200, { skills: loadSkills() });
+    }
+    if (url.pathname === "/api/verify-chain" && req.method === "GET") {
+      const { verifyChain } = await import("./chainlog.mjs");
+      return send(200, verifyChain(ROUTE_LOG));
     }
     if (url.pathname === "/api/inflight" && req.method === "GET") {
       return send(200, { inflight: boardState.inflight || {} });
