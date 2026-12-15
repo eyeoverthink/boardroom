@@ -9,7 +9,8 @@ import { createHmac, randomBytes } from "node:crypto";
 import { createServer } from "node:http";
 import { spawn } from "node:child_process";
 import { readFile, writeFile, mkdir } from "node:fs/promises";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync, appendFileSync, mkdirSync } from "node:fs";
+import { ensureGenesis, loadSkills, recordUse } from "./skills.mjs";
 import { join, extname, normalize } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -77,6 +78,18 @@ try {
 } catch (e) {
   console.error('hdc training failed to load — the gate is off and every routing costs a model call:', String((e && e.message) || e).slice(0, 120));
 }
+
+// the crystalline lattice: genesis skill registered at boot, route log opened.
+// every routing event is evidence — the crystallizer feeds on this log.
+ensureGenesis();
+const ROUTE_LOG = join(root, "board", "route-log.jsonl");
+mkdirSync(join(root, "board"), { recursive: true });
+function logRoute(entry) {
+  try {
+    appendFileSync(ROUTE_LOG, JSON.stringify({ at: new Date().toISOString(), ...entry }) + "\n");
+  } catch { /* evidence loss must never break routing itself */ }
+}
+
 
 // ---- privacy membrane: seal what crosses to cloud inference -------------------
 // Per-seat persistent sessions keep placeholders stable across a conversation
@@ -330,13 +343,21 @@ const server = createServer(async (req, res) => {
         const verdict = classify(hdcPrototypes, text);
         const seatOk = config.seats.some((s) => s.slug === verdict.cls);
         if (seatOk && verdict.margin >= 0.02) {
-          return send(200, { routed: true, slug: verdict.cls, via: "hdc-gate", margin: Number(verdict.margin.toFixed(4)), cost: 0 });
+          logRoute({ text: text.slice(0, 600), via: "hdc-gate", slug: verdict.cls, margin: Number(verdict.margin.toFixed(4)) });
+          recordUse("hdc-router");
+          const skills = loadSkills();
+          const saved = skills["hdc-router"] ? skills["hdc-router"].usage.savedCalls : 0;
+          return send(200, { routed: true, slug: verdict.cls, via: "hdc-gate", margin: Number(verdict.margin.toFixed(4)), cost: 0, skill: { id: "hdc-router", savedCalls: saved } });
         }
+        // close call — the HDC decline is evidence too: log it so the crystallizer sees what the gate refuses
+        logRoute({ text: text.slice(0, 600), via: "hdc-decline", slug: verdict.cls, margin: Number(verdict.margin.toFixed(4)) });
         // close call — falls through to the model router as arbitrator
       }
       const wild = config.seats.find((s) => s.kind === "ollama");
       if (!wild) return send(200, { routed: false, why: "no local seat to route with" });
-      const seatList = config.seats.map((s) => s.slug + " (" + (s.lane || s.title || "") + ")").join("; ");
+      // the arbiter is not a candidate: a router that may nominate itself will.
+      const laneSeats = config.seats.filter((s) => s.slug !== wild.slug);
+      const seatList = laneSeats.map((s) => s.slug + " (" + (s.lane || s.title || "") + ")").join("; ");
       const prompt = "You are a router. Pick exactly one seat for this message. Seats: " + seatList + ". Reply with ONLY the seat slug, nothing else. Message: " + text.slice(0, 600);
       try {
         const r = await fetch(wild.endpoint || "http://127.0.0.1:11434/v1/chat/completions", {
@@ -350,15 +371,19 @@ const server = createServer(async (req, res) => {
         const raw2 = String(d.choices && d.choices[0] && d.choices[0].message && d.choices[0].message.content || "").trim().toLowerCase();
         // the gate: the proposal only counts if it is exactly a real seat slug.
         // anything else — prose, hallucinated seats, empty — fails closed to keywords.
-        const proposed = config.seats.find((s) => raw2 === s.slug || raw2.split(/[^a-z0-9-]/).includes(s.slug));
+        const proposed = laneSeats.find((s) => raw2 === s.slug || raw2.split(/[^a-z0-9-]/).includes(s.slug));
         if (!proposed) return send(200, { routed: false, why: "router proposed nothing the gate accepts", raw: raw2.slice(0, 60) });
-        return send(200, { routed: true, slug: proposed.slug, via: "model+gate" });
+        logRoute({ text: text.slice(0, 600), via: "model+gate", slug: proposed.slug });
+        return send(200, { routed: true, slug: proposed.slug, via: "model+gate", cost: "1 model call — crystallizable evidence" });
       } catch {
         return send(200, { routed: false, why: "router offline" });
       }
     }
     if (url.pathname === "/api/decisions" && req.method === "GET") {
       return send(200, { decisions: await readDecisions() });
+    }
+    if (url.pathname === "/api/skills" && req.method === "GET") {
+      return send(200, { skills: loadSkills() });
     }
     if (url.pathname === "/api/inflight" && req.method === "GET") {
       return send(200, { inflight: boardState.inflight || {} });

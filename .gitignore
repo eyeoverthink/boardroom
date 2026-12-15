@@ -12,3 +12,6 @@ board/supervisor-status.json
 board/commissions.jsonl
 board/.mcp-token
 board/supervisor.pid
+
+board/route-log.jsonl
+board/skills/

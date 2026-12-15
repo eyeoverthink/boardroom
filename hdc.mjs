@@ -132,7 +132,9 @@ export function encodeText(text) {
 export function trainPrototypes(examplesByClass) {
   const protos = new Map();
   for (const [cls, examples] of Object.entries(examplesByClass)) {
-    protos.set(cls, bundle(examples.map(encodeText)));
+    // entries may be plain strings or provenance-carrying objects ({text, machine, ...})
+    // written by the crystallizer — the vector is built from the text either way
+    protos.set(cls, bundle(examples.map((x) => encodeText(typeof x === "string" ? x : x.text))));
   }
   return protos;
 }

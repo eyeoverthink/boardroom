@@ -73,23 +73,10 @@ const TRAIN = {
   ],
 };
 
-const TEST = [
-  ["should we pay for ads this month", "exec-ceo"],
-  ["is this feature worth the cost", "exec-ceo"],
-  ["implement the fix and commit", "exec-cto"],
-  ["the function needs rewriting", "exec-cto"],
-  ["prove the audit numbers are real", "exec-cio"],
-  ["show me evidence for that claim", "exec-cio"],
-  ["create a poster for spring", "cmo"],
-  ["we need video content for the ad", "cmo"],
-  ["the server keeps crashing", "maintenance"],
-  ["it freezes when I open the page", "maintenance"],
-  ["is this worth building at all", "exec-ceo"],
-  ["fix the broken migration script", "exec-cto"],
-  ["verify what the vendor claims", "exec-cio"],
-  ["design assets for the campaign", "cmo"],
-  ["the pipeline died again last night", "maintenance"],
-];
+import { readFileSync } from "node:fs";
+// the anchor: human-authored held-out pairs, shared with the crystallizer —
+// machine-labeled examples may never move these, only be measured against them
+const TEST = JSON.parse(readFileSync(new URL("./team/hdc-validation.json", import.meta.url), "utf8"));
 
 const protos = trainPrototypes(TRAIN);
 let correct = 0;
