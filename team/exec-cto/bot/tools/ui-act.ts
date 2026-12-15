@@ -28,7 +28,7 @@ export default defineTool({
       });
       return await r.json();
     } catch (e) {
-      return { ok: false, error: "control plane unreachable — is the boardroom server running?" };
+      return { ok: false, error: "control plane unreachable â€” is the boardroom server running?" };
     }
   },
 });

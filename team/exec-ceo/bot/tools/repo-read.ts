@@ -3,7 +3,7 @@ import * as z from "zod/v4";
 import { readFile, readdir } from "node:fs/promises";
 import { join, normalize } from "node:path";
 
-const root = () => process.env.MF_REPO || "V:/fray-test/AUTONOMOUS-AGENT-FACTORY";
+const root = () => process.env.MF_REPO || "V:/fray-test/boardroom";
 function inside(p: string) {
   const full = normalize(join(root(), p));
   if (!full.startsWith(normalize(root()))) throw new Error("Path escapes the repository");

@@ -228,3 +228,9 @@ body {
 .footage-item { border: 1px solid var(--line); border-radius: 4px; margin-bottom: 12px; overflow: hidden; }
 .footage-item video { width: 100%; display: block; background: #000; }
 .footage-meta { font-size: 10px; color: var(--ink-dim); padding: 6px 10px; display: flex; justify-content: space-between; }
+
+/* plain-language layer */
+.msg-plain { margin-top: 7px; padding: 7px 10px; border-left: 2px solid #9cb873; background: rgba(156,184,115,0.07); font-size: 12.5px; line-height: 1.5; color: #c9d6b2; border-radius: 0 6px 6px 0; }
+.msg.note { max-width: 92%; opacity: 0.85; }
+.msg.note .msg-body { font-size: 12px; font-style: italic; color: var(--ink-dim); }
+.typing { font-size: 12px; color: var(--ink-dim); font-style: italic; }

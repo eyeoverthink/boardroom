@@ -9,7 +9,7 @@ export default defineTool({
   description:
     "Stage and commit repository changes with a clear message. Never pushes. Commit only work you have verified with repo-run.",
   inputSchema: z.object({
-    message: z.string().max(400).describe("Commit message — why, not what"),
+    message: z.string().max(400).describe("Commit message â€” why, not what"),
     files: z.array(z.string()).max(40).describe("Repo-relative files to stage"),
   }),
   effect: "write",

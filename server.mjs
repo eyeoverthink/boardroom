@@ -57,7 +57,7 @@ function sdkTurn(slug, text, sessionId) {
     let out = "", err = "";
     p.stdout.on("data", (d) => (out += d));
     p.stderr.on("data", (d) => (err += d));
-    const kill = setTimeout(() => { p.kill(); resolve({ ok: false, error: "turn timed out", ms: Date.now() - t0 }); }, 240000);
+    const kill = setTimeout(() => { p.kill(); resolve({ ok: false, error: "turn timed out", ms: Date.now() - t0 }); }, 480000);
     p.on("close", () => {
       clearTimeout(kill);
       try {
@@ -108,6 +108,23 @@ async function wildcardTurn(seat, text, history) {
   }
 }
 
+
+// room norm: every answer closes with one line a non-technical owner understands
+const PLAIN_NORM = "\n\n(room norm: end your reply with one line starting exactly with \"plain:\" — one sentence saying what you concluded or did, in words a non-technical business owner understands. no jargon in that line.)";
+
+function extractPlain(reply) {
+  if (!reply) return { reply, plain: null };
+  const lines = reply.split("\n");
+  let plain = null;
+  const kept = [];
+  for (const ln of lines) {
+    const m = ln.match(/^\s*plain:\s*(.+)$/i);
+    if (m) plain = m[1].trim();
+    else kept.push(ln);
+  }
+  return { reply: kept.join("\n").trim(), plain };
+}
+
 // ---- http ------------------------------------------------------------------
 const server = createServer(async (req, res) => {
   const url = new URL(req.url, "http://x");
@@ -134,8 +151,9 @@ const server = createServer(async (req, res) => {
       } else {
         if (!(await teamHealth())) return send(503, { error: "team runtime still starting — retry in a few seconds" });
         const sessionId = boardState.sessions[slug];
-        result = await sdkTurn(slug, text, sessionId);
+        result = await sdkTurn(slug, text + PLAIN_NORM, sessionId);
         if (result.sessionId) { boardState.sessions[slug] = result.sessionId; saveState(); }
+        if (result.reply) Object.assign(result, extractPlain(result.reply));
       }
       return send(result.ok === false && result.error ? 200 : 200, result);
     }

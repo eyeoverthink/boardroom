@@ -55,6 +55,29 @@ function renderAddressing() {
   $("addressing-label").textContent = names.length ? `addressing: ${names.join(" · ")}` : "addressing: no one";
 }
 
+
+// ---- plain-language routing ------------------------------------------------
+// when nobody is picked, the room decides who should answer — in words anyone understands
+const ROUTE_CUES = [
+  { slug: "maintenance", words: ["broken", "not working", "error", "bug", "crash", "fix", "doesn't work", "wont work", "won't work", "stopped", "down", "slow", "freezes", "stuck"], why: "it sounded like something is broken" },
+  { slug: "cmo", words: ["video", "poster", "image", "picture", "ad ", "advert", "shorts", "youtube", "logo", "post ", "content", "design", "brand", "film", "movie"], why: "it sounded like making media or marketing material" },
+  { slug: "exec-cio", words: ["is it true", "verify", "prove", "proof", "check if", "audit", "real", "correct", "accurate", "sure about"], why: "it sounded like something needs checking or proving" },
+  { slug: "exec-cto", words: ["build", "make it", "create the", "add a feature", "code", "implement", "ship", "how hard"], why: "it sounded like something needs building" },
+  { slug: "wildcard", words: ["unfiltered", "honest opinion", "no filter", "wildcard", "controversial"], why: "it sounded like you want an unfiltered take" },
+];
+
+function routePlainLanguage(text) {
+  const t = text.toLowerCase();
+  for (const cue of ROUTE_CUES) {
+    if (cue.words.some((w) => t.includes(w))) {
+      const seat = state.seats.find((s) => s.slug === cue.slug);
+      if (seat) return { seat, why: cue.why };
+    }
+  }
+  const ceo = state.seats.find((s) => s.slug === "exec-ceo") || state.seats[0];
+  return { seat: ceo, why: "it sounded like a decision or a question about what matters" };
+}
+
 // ---- conversation ----------------------------------------------------------
 function addMsg(who, text, opts = {}) {
   const convo = $("convo");
@@ -69,7 +92,14 @@ function addMsg(who, text, opts = {}) {
     </div>
     <div class="msg-body"></div>`;
   div.querySelector(".msg-body").textContent = text;
-  if (!opts.user && !opts.error) {
+  if (opts.plain) {
+    const strip = document.createElement("div");
+    strip.className = "msg-plain";
+    strip.textContent = "in plain terms: " + opts.plain;
+    div.appendChild(strip);
+  }
+  if (opts.note) div.classList.add("note");
+  if (!opts.user && !opts.error && !opts.note) {
     const pin = document.createElement("button");
     pin.className = "msg-pin";
     pin.textContent = "pin to the table";
@@ -86,21 +116,38 @@ function addTyping(name) {
   const div = document.createElement("div");
   div.className = "typing";
   div.dataset.typing = name;
-  div.textContent = `${name} is considering…`;
+  const started = Date.now();
+  const explain = () => {
+    const secs = Math.round((Date.now() - started) / 1000);
+    let what = `${name} is thinking`;
+    if (secs > 20) what = `${name} is still working — reading real files and checking its work`;
+    if (secs > 90) what = `${name} is doing something big — building or verifying can take several minutes. it has not forgotten you`;
+    div.textContent = `${what} (${secs}s)`;
+  };
+  explain();
+  div._timer = setInterval(explain, 1000);
   convo.appendChild(div);
   convo.scrollTop = convo.scrollHeight;
 }
 function clearTyping() {
-  document.querySelectorAll(".typing").forEach((e) => e.remove());
+  document.querySelectorAll(".typing").forEach((e) => { clearInterval(e._timer); e.remove(); });
 }
 
 async function send() {
   const input = $("input");
   const text = input.value.trim();
-  if (!text || state.addressed.size === 0) return;
+  if (!text) return;
   input.value = "";
-  const targets = state.seats.filter((s) => state.addressed.has(s.slug));
+  let targets = state.seats.filter((s) => state.addressed.has(s.slug));
+  let routed = null;
+  if (targets.length === 0) {
+    routed = routePlainLanguage(text);
+    targets = [routed.seat];
+  }
   addMsg("you", text, { user: true });
+  if (routed) {
+    addMsg("the room", "you didn't pick anyone, so I asked " + routed.seat.name + " — " + routed.why + ". tap a face on the left if you'd rather choose yourself.", { note: true });
+  }
   for (const seat of targets) {
     state.busy.add(seat.slug);
     renderSeats();
@@ -115,7 +162,7 @@ async function send() {
       if (result.error && !result.reply) {
         addMsg(seat.name, result.error, { error: true, color: seat.color, ms: result.ms });
       } else {
-        addMsg(seat.name, result.reply, { color: seat.color, ms: result.ms, who: seat.name });
+        addMsg(seat.name, result.reply, { color: seat.color, ms: result.ms, who: seat.name, plain: result.plain });
         if (seat.kind === "ollama") {
           state.history[seat.slug] = [...hist, { role: "user", content: text }, { role: "assistant", content: result.reply }].slice(-20);
         }
@@ -272,7 +319,7 @@ pollCamera();
 async function refreshCameraStatus() {
   try {
     const s = await api("/ui/status");
-    $("camera-status").textContent = s.up ? (s.recording ? "recording" : "browser up") : "browser asleep � first action wakes it";
+    $("camera-status").textContent = s.up ? (s.recording ? "recording" : "browser up") : "browser asleep — first action wakes it";
   } catch { $("camera-status").textContent = "control plane offline"; }
 }
 refreshCameraStatus();
@@ -290,7 +337,7 @@ async function loadFootage() {
   list.innerHTML = "";
   const items = (data.media || []).slice().reverse();
   if (!items.length) {
-    list.innerHTML = '<div class="camera-note" style="padding:18px">no footage yet � agents record every driven session; stop & keep footage after a run</div>';
+    list.innerHTML = '<div class="camera-note" style="padding:18px">no footage yet — agents record every driven session; stop & keep footage after a run</div>';
     return;
   }
   for (const m of items) {

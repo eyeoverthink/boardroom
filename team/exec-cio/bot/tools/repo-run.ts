@@ -4,7 +4,7 @@ import { execFile } from "node:child_process";
 import { promisify } from "node:util";
 
 const run = promisify(execFile);
-const root = () => process.env.MF_REPO || "V:/fray-test/AUTONOMOUS-AGENT-FACTORY";
+const root = () => process.env.MF_REPO || "V:/fray-test/boardroom";
 export default defineTool({
   description:
     "Run a verification or inspection command in the repository: npm run build, node --test tests/<file>, node --check <file>, or git status/diff/log. Long-running servers are refused.",
