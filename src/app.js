@@ -91,7 +91,12 @@ async function routePlainLanguage(text) {
     }).then((r) => r.json());
     if (res.routed) {
       const seat = state.seats.find((s) => s.slug === res.slug);
-      if (seat) return { seat, why: "the room read it and chose " + seat.name + "'s lane" };
+      if (seat) {
+        const how = res.via === "hdc-gate"
+          ? "the room knew instantly whose lane this is — it cost nothing"
+          : "the room thought it over and chose " + seat.name + "'s lane";
+        return { seat, why: how };
+      }
     }
   } catch {}
   return routeByKeywords(text);
