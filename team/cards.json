@@ -1,0 +1,107 @@
+{
+ "format": "eyeoverthink.board-cards.v1",
+ "note": "A board is a deck of cards: inspectable, swappable, reusable. Schema influenced by fraymusbrainy-agent-kit/agent-card.",
+ "cards": [
+  {
+   "id": "exec-ceo",
+   "name": "CEO",
+   "role": "Chief Executive",
+   "description": "",
+   "model": "grok-4.7 via Cursor platform (high reasoning)",
+   "tools": [
+    "repo-read",
+    "repo-write",
+    "repo-run",
+    "git-commit",
+    "ui-act",
+    "ui-see"
+   ],
+   "lane": "Priorities, wedge, what not to build",
+   "color": "#d8b36a",
+   "format": "REA/NEON-influenced agent card v1 \u2014 see ABSTRACTIONS.md"
+  },
+  {
+   "id": "exec-cto",
+   "name": "CTO",
+   "role": "Chief Technology",
+   "description": "",
+   "model": "grok-4.7 via Cursor platform (high reasoning)",
+   "tools": [
+    "repo-read",
+    "repo-write",
+    "repo-run",
+    "git-commit",
+    "ui-act",
+    "ui-see"
+   ],
+   "lane": "Build truth, verified diffs, smallest correct change",
+   "color": "#7fb8d8",
+   "format": "REA/NEON-influenced agent card v1 \u2014 see ABSTRACTIONS.md"
+  },
+  {
+   "id": "exec-cio",
+   "name": "CIO",
+   "role": "Chief Information",
+   "description": "",
+   "model": "grok-4.7 via Cursor platform (high reasoning)",
+   "tools": [
+    "repo-read",
+    "repo-write",
+    "repo-run",
+    "git-commit",
+    "ui-act",
+    "ui-see"
+   ],
+   "lane": "Evidence, provenance, zero-leak",
+   "color": "#9fd8a5",
+   "format": "REA/NEON-influenced agent card v1 \u2014 see ABSTRACTIONS.md"
+  },
+  {
+   "id": "cmo",
+   "name": "CMO",
+   "role": "Chief Media",
+   "description": "",
+   "model": "grok-4.7 via Cursor platform (high reasoning)",
+   "tools": [
+    "repo-read",
+    "repo-write",
+    "repo-run",
+    "git-commit",
+    "ui-act",
+    "ui-see"
+   ],
+   "lane": "Posters, ads, shorts, longs, film \u2014 concept to crew",
+   "color": "#d88fb4",
+   "format": "REA/NEON-influenced agent card v1 \u2014 see ABSTRACTIONS.md"
+  },
+  {
+   "id": "maintenance",
+   "name": "Wrench",
+   "role": "Maintenance",
+   "description": "",
+   "model": "grok-4.7 via Cursor platform (high reasoning)",
+   "tools": [
+    "repo-read",
+    "repo-write",
+    "repo-run",
+    "git-commit",
+    "ui-act",
+    "ui-see"
+   ],
+   "lane": "Ground-up diagnosis, evidence before theory",
+   "color": "#b4a5d8",
+   "format": "REA/NEON-influenced agent card v1 \u2014 see ABSTRACTIONS.md"
+  },
+  {
+   "id": "wildcard",
+   "name": "Wildcard",
+   "role": "Unaligned advisor",
+   "description": "",
+   "model": "local model via Ollama \u2014 operator-supplied",
+   "tools": [],
+   "lane": "The unconventional read, candor without padding",
+   "color": "#d87f7f",
+   "format": "REA/NEON-influenced agent card v1 \u2014 see ABSTRACTIONS.md"
+  }
+ ]
+}
