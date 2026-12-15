@@ -41,7 +41,13 @@
   "render a social media image",
   "commission the crew for artwork",
   "we need visual content",
-  "make an advertisement"
+  "make an advertisement",
+  {
+   "text": "put together a thirty second spot for the holiday campaign",
+   "machine": true,
+   "crystallizedAt": "2026-12-15T08:49:15.883Z",
+   "source": "model+gate"
+  }
  ],
  "maintenance": [
   "the website keeps freezing",
