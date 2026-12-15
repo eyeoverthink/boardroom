@@ -522,3 +522,26 @@ wait for the firmware fix. architecture: typed syscalls for effector
 operations with the backend swappable — native now, A0/docker when the
 firmware is fixed. the syscall boundary does not care what implements
 the effect. that is the membrane working as designed.
+
+## DOCTRINE CORRECTION (December 15 — operator decree, accepted)
+
+"i dont want it sandboxed; ur not, gpt isnt, my app shouldnt be either."
+
+CORRECT. the organism's safety doctrine was NEVER isolation — it is proof:
+typed syscalls, signed evidence, verification gates, abort-not-half-apply.
+docker sandboxing was A0's answer to a question this system answers
+differently. the agent imported a foreign assumption; the membrane is
+the law, not the container. accountability-by-evidence replaces
+isolation-by-wall. consequence: THE FIRMWARE BLOCKER EVAPORATES — no
+docker, no VM, no BIOS change needed. native execution throughout.
+
+new pieces declared by operator, both local + github:
+- MENDER: his own Blender — the 3D/graphics application effectors drive
+- SCOTT-STUDIOS: his unSloth copy — LOCAL MODEL TRAINING/FINE-TUNING.
+  this is the NEEDLE thread surfacing again: the model factory is not
+  aspiration, it is infrastructure already owned.
+
+the effector layer shape is now settled: native windows execution, typed
+syscalls, ledger evidence, driving HIS OWN applications (mender,
+scott-studios) — nothing foreign sandboxed, everything owned and proven.
+paths not yet located on this machine — operator to point.
