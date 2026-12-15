@@ -161,6 +161,19 @@ const server = createServer(async (req, res) => {
       const h = await teamHealth();
       return send(200, { health: h, teamBase: TEAM_BASE, teamProcAlive: !!teamProc });
     }
+    if (url.pathname === "/v2") {
+      res.writeHead(302, { location: "/v2/" });
+      return res.end();
+    }
+    if (url.pathname.startsWith("/v2/")) {
+      const sub = url.pathname === "/v2/" ? "index.html" : url.pathname.slice(4);
+      const fp = join(root, "team", "board-v2", sub.replace(/\.\./g, ""));
+      try {
+        const data = await readFile(fp);
+        const type = fp.endsWith(".css") ? "text/css" : fp.endsWith(".js") ? "text/javascript" : fp.endsWith(".html") ? "text/html" : "application/octet-stream";
+        return send(200, data, type);
+      } catch { return send(404, { error: "not in the v2 room" }); }
+    }
     if (url.pathname === "/api/board") {
       if (req.method === "GET") return send(200, boardState);
       if (req.method === "POST") {
