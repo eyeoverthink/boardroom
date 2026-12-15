@@ -504,3 +504,21 @@ secrets are the operator's call, never the agent's.
 first thin slice when deployed: one officer task routed end-to-end —
 fetch a page, summarize it — with evidence at each transition. the
 effector cascade ascent, same discipline as the plasmid ascent.
+
+## BLOCKER DIAGNOSED: virtualization off in firmware (December 15)
+
+systeminfo verdict: VM Monitor Mode Extensions YES (the CPU has it),
+Virtualization Enabled In Firmware: NO. HypervisorPresent false,
+VirtualizationFirmwareEnabled false. this is not a software fix —
+enabling VT-x/AMD-V/SVM requires physical reboot into BIOS/UEFI setup.
+note: if this machine is itself a VM guest (unconfirmed), the fix is
+nested-virtualization on the HOST instead — check which situation applies.
+
+STRATEGIC PIVOT, decided: do not block the effector layer on the reboot.
+the membrane-side work is virtualization-independent. browser/files/
+terminal/documents effectors run native-windows fine (playwright, node,
+python) — desktop-linux-apps (Blender etc.) genuinely need the VM and
+wait for the firmware fix. architecture: typed syscalls for effector
+operations with the backend swappable — native now, A0/docker when the
+firmware is fixed. the syscall boundary does not care what implements
+the effect. that is the membrane working as designed.
