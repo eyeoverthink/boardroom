@@ -161,6 +161,12 @@ function sdkTurn(slug, text, sessionId) {
           sessionId,
           cost: costM ? Number(costM[1]) : undefined,
           ms: Date.now() - t0,
+          // the capture doctrine: the CLI stream carries the operational
+          // trace of the turn — tool calls, step events, everything the
+          // model emitted. it used to be regexed for three fields and
+          // discarded. bounded capture instead: raw stream, tail 48KB.
+          // inference output is information; information does not evaporate.
+          trace: both.slice(-49152),
         });
       } catch (e) { resolve({ ok: false, error: String(e).slice(-300), ms: Date.now() - t0 }); }
     });
