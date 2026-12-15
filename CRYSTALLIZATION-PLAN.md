@@ -193,8 +193,13 @@ composer, transmuter — 26/26 tests passing, real work. the first graft
   schema — cheapest schema decision was today)
 
 NEXT, in order:
-1. VSA/HDC unification measurement — do the transmuter fingerprints
-   interoperate with hdc-gate vectors? decide one algebra formally
+1. VSA/HDC unification — MEASURED December 15 (agentic-os 3ec7726, 30/30):
+   one algebra family, two representations. transmuter fingerprints are
+   signed-integer multisets (cosine), crystallizer vectors are binary
+   (hamming) — and sign-binarization PRESERVES similarity ordering.
+   the bridge is measured fact: crystallization can feed on workflow
+   traces. commutativity sensitivity 0.500 recorded honestly — operand
+   order shifts fingerprints. formal unification spec still open.
 2. writs ↔ approvals convergence — one doctrine on the stronger
    Ed25519 substrate
 3. officers migrate one at a time — turns become durable OS processes,
