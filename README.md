@@ -1,8 +1,8 @@
 # Boardroom
 
 A plug-and-play executive team interface: one room, six seated officers, an
-infinite table for decisions, and a conversation that answers in character.
-Local-first, zero-build frontend, zero-dependency server.
+infinite table for decisions — and hands. Agents don't just advise; they see
+and operate the tools you use, while every session records as footage.
 
 ![the boardroom](board/boardroom.png)
 
@@ -10,12 +10,15 @@ Local-first, zero-build frontend, zero-dependency server.
 
 | Seat | Lane | Runtime |
 | --- | --- | --- |
-| **CEO** | Priorities, wedge, what not to build â€” kills work with no payer | agent-sdk |
-| **CTO** | Build truth â€” verifies before committing, smallest correct diff | agent-sdk |
-| **CIO** | Information truth â€” evidence, provenance, zero-leak | agent-sdk |
-| **CMO** | Media creation â€” posters, ads, shorts, longs, film; shot lists before spend, format locked per piece | agent-sdk |
-| **Wrench** | Maintenance â€” ground-up diagnosis, evidence before theory, repro before fix | agent-sdk |
-| **Wildcard** | The unaligned read â€” candor the aligned seats won't give | your local model via Ollama |
+| **CEO** | Priorities, wedge, what not to build — kills work with no payer | agent-sdk |
+| **CTO** | Build truth — verifies before committing, smallest correct diff | agent-sdk |
+| **CIO** | Information truth — evidence, provenance, zero-leak | agent-sdk |
+| **CMO** | Media creation — posters, ads, shorts, longs, film; shot lists before spend | agent-sdk |
+| **Wrench** | Maintenance — ground-up diagnosis, evidence before theory, repro before fix | agent-sdk |
+| **Wildcard** | The unaligned read — candor the aligned seats won't give | your local model via Ollama |
+
+Seats are data, not code — edit `team.config.json` to reseat, rename, recolor or
+extend the board.
 
 ## Run it
 
@@ -23,37 +26,58 @@ Local-first, zero-build frontend, zero-dependency server.
 node server.mjs     # boardroom at http://127.0.0.1:4610
 ```
 
-The server spawns the team runtime (`agent-sdk serve` over `team/`) on port
-4611 automatically. First turn to a seat takes longer while the runtime loads.
+Requires Node 24+. The server spawns the team runtime (`agent-sdk serve` over
+`team/`) on port 4611 automatically. Playwright browsers install on first use
+(`npx playwright install chromium` if the camera stays black).
 
-## Use it
+## Physical autonomy — the control plane
 
-- **Click seats** in the left rail to address them â€” multi-select for a roundtable
-- Type in the composer, Enter to put it on the table. Each seat answers in
-  parallel, in character, with session continuity (they remember the conversation)
-- **Pin any reply** to the table; drag cards, double-click to edit, double-click
-  empty space for a fresh note. The table persists across restarts in `board/state.json`
+Every seat carries `ui-act` and `ui-see` tools wired to a playwright control
+plane. Agents can **click, type, press keys, scroll, hover, navigate, and read
+the interactive elements** of any web surface — by default the paired factory
+at `FACTORY_URL` (127.0.0.1:4387). The primitives are deliberately small;
+agents compose them into behavior.
 
-## The wildcard seat
+Verified: the control-plane browser reads 54 interactive elements off the
+hydrated factory UI and navigates it by clicking visible text.
 
-Point `team.config.json` â†’ wildcard `model`/`endpoint` at your local serving
-(Ollama's OpenAI-compatible API by default). If the model isn't serving, the
-seat says so honestly instead of pretending.
+## Dual-pane operations room
+
+![dual pane](board/boardroom-dual.png)
+
+The right-side stage carries three tabs:
+
+- **agent camera** — live view of the control-plane browser; watch their hands work
+- **factory live** — the factory itself embedded beside the conversation
+- **footage** — the recording library: every driven session is captured as webm
+  automatically; "stop & keep footage" banks it to the media rail
+
+First captured session: `board/media/session-first-contact.webm` — an agent
+navigating the factory, on film.
+
+## The factory connection
+
+Pair with the [ai-media-factory-system](https://github.com/eyeoverthink/ai-media-factory-system):
+its `/api/capabilities` endpoint exposes all 184 functions as a machine-readable
+registry, so agents discover what the factory can do instead of hardcoding it.
+The boardroom is deliberately independent — it operates anything with a URL.
 
 ## Architecture
 
 ```
 server.mjs         zero-dep node: static UI, seat roster, turn proxy, board state
-team.config.json   the roster â€” seats are data, add or reseat officers freely
+control-plane.mjs  playwright hands+eyes: act / see / record over any web surface
+team.config.json   the roster — seats are data
 team/<slug>/       one agent-sdk project per seat (persona in bot/instructions.md)
-src/               no-build vanilla JS interface â€” drop-in component by design
-board/             persisted table state + media
+src/               no-build vanilla JS interface — drop-in component by design
+board/             persisted table state + footage
 ```
 
 ## Honest limitations
 
-- Turns shell the SDK CLI (~2s overhead per turn) â€” direct HTTP transport is the
-  known optimization once the API shape is pinned
-- The CMO orchestrates and specifies; rendering backends (image/video engines)
-  are pluggable config, not yet wired
-- Wildcard uses its own conversation history shim, not agent-sdk memory
+- Turns shell the SDK CLI (~2s overhead) — direct HTTP transport is the known optimization
+- The agent camera shows *their* browser; the factory iframe shows *yours* — same machine,
+  different pixels. True shared-screen live view (CDP screencast) is the planned fix
+- CMO orchestrates and specifies media; rendering engines are pluggable config, not yet wired
+- Wildcard proxies to your local Ollama — set its model id in `team.config.json`;
+  if the model isn't serving, the seat says so instead of performing
