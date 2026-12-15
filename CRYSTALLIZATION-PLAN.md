@@ -175,6 +175,35 @@ PORT — STATUS AFTER DECEMBER 15 BUILD:
    restore path (export exists; the resurrection ritual does not), explicit
    tier model documentation, deeper fraynix wiring analysis.
 
+## 5c. The Agentic OS graft — DONE (December 15, verified)
+
+the other session built agentic-os-v1: kernel, scheduler, signed ledger,
+composer, transmuter — 26/26 tests passing, real work. the first graft
+(ad66603-level) is complete and verified:
+
+- hdc-classify is an OS composer operation — crystallized capability
+  composable in signed, rehearsed, durable workflow chains
+- the algebra comes from the LINKED @eyeoverthink/hdc-gate package —
+  first consumer of the library, shared substrate never copied
+- capability loads ONLY from hash-verified organism seeds — the seed
+  import path (resurrection ritual) exists because the graft needed it
+- graft.test.mjs: parity to machine epsilon, tampered seed fails closed,
+  28/28 in the host suite
+- skills now carry domain + abstraction tags (cross-domain transfer
+  schema — cheapest schema decision was today)
+
+NEXT, in order:
+1. VSA/HDC unification measurement — do the transmuter fingerprints
+   interoperate with hdc-gate vectors? decide one algebra formally
+2. writs ↔ approvals convergence — one doctrine on the stronger
+   Ed25519 substrate
+3. officers migrate one at a time — turns become durable OS processes,
+   parity-verified per seat
+4. sandboxing for future non-deterministic executors (two systems
+   independently confirmed the gap)
+5. seed RESURRECTION ritual — boot a bare OS from a seed alone
+6. agentic-os-v1 has no git remote — needs its GitHub home like the others
+
 ## 6. The npm packages — ready, unpublished
 
 ```
