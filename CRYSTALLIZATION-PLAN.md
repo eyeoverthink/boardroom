@@ -474,3 +474,33 @@ is the same generation as the agency gate: trust nothing by default,
 require keys explicitly, refuse cryptographic edge cases. composer pieces
 for future harvesting: interval arithmetic (outward rounding) for the
 transmuter, FramedBoxStruct for artifact framing.
+
+## NEXT VECTOR: Agent Zero as the effector layer (December 15 — decided)
+
+the organism has minds in jars: officers reason, crystallize, get
+harvested — but cannot touch the world. Agent Zero is the final cascade
+rung already built: browser, desktop apps, terminal, documents, MCP and
+A2A interfaces designed for external authority.
+
+the layering assessment:
+  kernel/doctrine (ours: proof-based)  — strong
+  organization (ours: officers+crystallization) — strong
+  effectors (A0: browser/desktop/terminal) — THE MISSING RUNG, now found
+
+THE TRUST TENSION, named: A0 is permission-based (docker isolation, user
+review); the organism is proof-based (signed evidence or no mutation).
+integration doctrine: A0 lives INSIDE the membrane. officer decides ->
+kernel signs the operation as a typed syscall -> A0 executes via MCP/A2A
+-> results return as artifacts -> capsule pipeline verifies and
+crystallizes what was learned. effector operations carry ledger evidence
+like everything else. A0 is the body; the kernel remains the law.
+
+install state on this machine: Docker Desktop 29.5.3 installed, daemon
+booting. no a0 CLI yet. install paths: A0 Launcher (GUI flow, interactive)
+or shell installer (irm https://ps.agent-zero.ai | iex — automatable).
+OPEN USER DECISION: which model provider/key powers the instance —
+secrets are the operator's call, never the agent's.
+
+first thin slice when deployed: one officer task routed end-to-end —
+fetch a page, summarize it — with evidence at each transition. the
+effector cascade ascent, same discipline as the plasmid ascent.
