@@ -386,3 +386,32 @@ evidence; every attack rejects loudly. key discoveries:
 remaining cascade rungs, honestly open: skill crystallization of capsule
 usage patterns, automation (scheduled capsule exchange), the academy as
 officer examination, network transport for inter-node artifact exchange.
+
+## crystal-native storage: measured spec (December 15 — agentic-os veccrystal)
+
+programs as noise-immune hypervectors, ported from hdc-x86-emitter algebra
+(fnv1a64/splitmix64 symbol vectors, xor binding, majority bundle, hamming
+cleanup) and generalized: position-bound byte streams, any program shape.
+
+THE MEASUREMENT (produced by attack, not documentation):
+- the real 155-byte skillvm routing program, one 2048-byte vector:
+  EXACT at 1%, 5%, 10% bit-flip noise. DEGRADED at 20%.
+- tiny programs (~11 bytes): EXACT at 30%.
+- margins shrink smoothly before failure (1.55 -> 0.70 -> 0.00):
+  degradation is graceful and VISIBLE, never silent.
+- vector size fixed 2048 bytes — QR-printable scale, and print-scan
+  damage IS random bit-flips: the noise model matches the physical use.
+
+THE DENSITY LAW, confirmed in both directions: noise immunity scales
+inversely with payload density. the physics rewards exactly what the
+crystallization doctrine already rewards — small, owned, exact.
+large programs that need deep immunity: chunk across multiple vectors
+(open item, design obvious).
+
+bug the measurement caught: noise mask seeded random (50% noise at any
+fraction — decode asked the impossible, margin 0.00 everywhere). fixed
+to zero-seeded mask. the curve IS what proved the harness honest.
+
+integration path (open): skill lattice serializes programs through
+crystals; seeds become damage-proof printable artifacts; resurrection
+gains a floor that survives physical-world corruption.
