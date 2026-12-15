@@ -1,0 +1,1 @@
+{"id": "testabc123", "seat": "exec-ceo", "text": "Ship the factory demo before any new ad spend", "check": "curl /api/projects shows the demo project", "at": "2026-12-15T06:20:00Z"}

@@ -163,7 +163,7 @@ async function wildcardTurn(seat, text, history) {
 
 
 // room norm: every answer closes with one line a non-technical owner understands
-const PLAIN_NORM = "\n\n(room norm: end your reply with one line starting exactly with \"plain:\" — one sentence saying what you concluded or did, in words a non-technical business owner understands. no jargon in that line.)";
+const PLAIN_NORM = "\n\n(room norm: end your reply with one line starting exactly with \"plain:\" — one sentence saying what you concluded or did, in words a non-technical business owner understands.  if your reply settles something the owner should hold you to, also emit one line starting exactly with \"decision:\" — the decision in one clause, then \"check:\" and how anyone verifies it. only when something is actually decided.)";
 
 function extractPlain(reply) {
   if (!reply) return { reply, plain: null };
@@ -179,6 +179,29 @@ function extractPlain(reply) {
 }
 
 // ---- http ------------------------------------------------------------------
+
+// ---- decision capture: what the board settles becomes a table object ---------
+async function captureDecisions(slug, reply) {
+  try {
+    const lines = String(reply).split("\n");
+    const out = [];
+    for (const line of lines) {
+      const m = line.match(/^decision:\s*(.+?)(?:\s+check:\s*(.+))?$/i);
+      if (m) out.push({ id: randomBytes(6).toString("hex"), seat: slug, text: m[1].trim().slice(0, 300), check: (m[2] || "").trim().slice(0, 300), at: new Date().toISOString() });
+    }
+    if (out.length) {
+      const { appendFile } = await import("node:fs/promises");
+      await mkdir(join(root, "board"), { recursive: true });
+      await appendFile(join(root, "board", "decisions.jsonl"), out.map((d) => JSON.stringify(d)).join("\n") + "\n");
+    }
+  } catch {}
+}
+async function readDecisions() {
+  try {
+    const rawD = await readFile(join(root, "board", "decisions.jsonl"), "utf8");
+    return rawD.trim().split("\n").filter(Boolean).map((l) => { try { return JSON.parse(l); } catch { return null; } }).filter(Boolean).slice(-100);
+  } catch { return []; }
+}
 
 // ---- persistent turns: results survive client disconnects and server crashes
 const TURNS_DIR = join(root, "board", "turns");
@@ -222,6 +245,7 @@ async function runTurn(seat, slug, text, history, turnId) {
         if (result.reply) {
           result.reply = crossing.session.unseal(result.reply);
           Object.assign(result, extractPlain(result.reply));
+
         }
         if (crossing.session.size) {
           result.sealed = { withheld: { ...crossing.session.counts }, total: crossing.session.size };
@@ -229,6 +253,7 @@ async function runTurn(seat, slug, text, history, turnId) {
         }
       }
     }
+    if (result.reply) captureDecisions(slug, result.reply);
     Object.assign(rec, result, { status: result.error && !result.reply ? "error" : "done", finishedAt: new Date().toISOString() });
   } catch (e) {
     Object.assign(rec, { status: "error", error: String((e && e.message) || e), finishedAt: new Date().toISOString() });
@@ -309,6 +334,9 @@ const server = createServer(async (req, res) => {
       } catch {
         return send(200, { routed: false, why: "router offline" });
       }
+    }
+    if (url.pathname === "/api/decisions" && req.method === "GET") {
+      return send(200, { decisions: await readDecisions() });
     }
     if (url.pathname === "/api/inflight" && req.method === "GET") {
       return send(200, { inflight: boardState.inflight || {} });

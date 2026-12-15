@@ -332,6 +332,28 @@ function render() {
   renderLink();
 }
 
+
+async function loadDecisions() {
+  try {
+    const r = await fetch("/api/decisions", { signal: AbortSignal.timeout(4000) });
+    if (!r.ok) return;
+    const data = await r.json();
+    const live = (data.decisions || []).map((d) => ({
+      id: "live-" + d.id,
+      kind: "decision",
+      slug: d.seat,
+      status: "live",
+      text: d.text,
+      check: d.check || "no check named",
+      at: d.at,
+      liveCaptured: true,
+    }));
+    // replace prior live-captured objects, keep the artifact objects
+    state.objects = state.objects.filter((o) => !o.liveCaptured).concat(live);
+    renderObjects();
+  } catch {}
+}
+
 async function loadSeats() {
   const gen = ++loadGen;
   try {
@@ -387,6 +409,8 @@ function boot() {
   $("reconnect").addEventListener("click", () => { loadSeats(); });
   replay(state.objects[0]);
   loadSeats();
+  loadDecisions();
+  setInterval(loadDecisions, 15000);
 }
 
 function assertReplay() {
