@@ -127,17 +127,13 @@ async function stopRecording() {
   context = null;
   page = null;
   recording = false;
-  // playwright finalizes video asynchronously after close; wait for it to settle
+  // playwright writes the video file continuously under a page@*.webm name and
+  // finalizes it asynchronously on close; wait for the size to settle, then rename.
   let fresh = [];
-  for (let i = 0; i < 10 && !fresh.length; i++) {
-    await new Promise((r) => setTimeout(r, 400));
+  for (let i = 0; i < 12 && !fresh.length; i++) {
+    await new Promise((r) => setTimeout(r, 500));
     const after = await readdir(mediaDir).catch(() => []);
-    fresh = after.filter((f) => !before.has(f) && f.endsWith(".webm"));
-    if (!fresh.length && before.size) {
-      // the file may have existed mid-write before close: take the newest webm instead
-      const all = after.filter((f) => f.endsWith(".webm"));
-      if (i >= 4 && all.length) fresh = [all.sort().reverse()[0]];
-    }
+    fresh = after.filter((f) => f.startsWith("page@") && f.endsWith(".webm"));
   }
   if (fresh.length) {
     const stamp = (started || new Date()).toISOString().replace(/[:.]/g, "-").slice(0, 19);

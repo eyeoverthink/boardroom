@@ -35,6 +35,7 @@ function ensureTeam() {
     stdio: ["ignore", "pipe", "pipe"],
     shell: false,
   });
+  teamProc.stdout.on("data", () => {}); // drain — a full stdout pipe blocks the child
   teamProc.stderr.on("data", (d) => process.stderr.write(`[team] ${d}`));
   teamProc.on("exit", () => { teamProc = null; });
   console.log(`team runtime spawning on :${TEAM_PORT}`);
