@@ -1,5 +1,4 @@
-/* Boardroom v2 — locked 16:9 call. No chat chrome.
-   The table is locked 16:9 and fills the center 60% of the frame. */
+/* Boardroom v2 — locked 16:9 call. The table is a locked 16:9 at center 60%. No chat chrome. */
 
 :root {
   --bg: #0b0e0a;
@@ -24,7 +23,7 @@ html, body {
   font-family: var(--font);
 }
 
-/* The call is a locked 16:9 frame. */
+/* The call is a locked 16:9 frame. Seats and the lens are positioned on it. */
 #call {
   position: absolute;
   left: 50%;
@@ -38,12 +37,13 @@ html, body {
   overflow: hidden;
 }
 
+/* Table locks 16:9 on its own and fills the center 60% of the 16:9 call. */
 #table {
   position: absolute;
-  left: 20%;
-  top: 20%;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
   width: 60%;
-  height: 60%;
   aspect-ratio: 16 / 9;
   background:
     radial-gradient(ellipse at center, #2a3a22 0%, var(--felt) 55%, var(--felt-deep) 100%);
@@ -158,7 +158,7 @@ html, body {
   margin-right: 3px;
 }
 
-/* One face: role 11px, name 22px. Dim to 40% unless this seat holds the floor. */
+/* The plate. Live seat is full contrast; every other seat is 40%. */
 .seat {
   width: 100%;
   margin: 0;
@@ -169,7 +169,7 @@ html, body {
   font: inherit;
   text-align: center;
   cursor: pointer;
-  opacity: 40%;
+  opacity: 0.4;
 }
 .seat.floor {
   opacity: 1;
@@ -191,16 +191,12 @@ html, body {
   font-size: 22px;
   line-height: 1.15;
   color: var(--ink);
-  overflow-wrap: break-word;
 }
 
-/* Spoken line: its own plate, under the face, two lines max. */
+/* Spoken line sits under the plate. Two lines, then it clips. The rest stays on the recording. */
 .spoken {
-  align-self: stretch;
-  margin: 0;
-  padding: 3px 5px;
-  border: 1px solid var(--seat, var(--line));
-  background: #1a2216;
+  width: 100%;
+  margin: 4px 0 0;
   font-size: 12px;
   line-height: 1.3;
   text-align: center;
@@ -210,10 +206,11 @@ html, body {
   -webkit-line-clamp: 2;
   line-clamp: 2;
   overflow: hidden;
-  max-height: calc(2.6em + 10px);
+  max-height: 2.6em;
+  overflow-wrap: anywhere;
 }
 
-/* Empty chair in the foreground, opening toward the viewer. */
+/* Empty chair in the foreground, opening toward the viewer, opposite the floor. */
 #lens {
   position: absolute;
   left: 50%;
@@ -265,9 +262,10 @@ html, body {
   bottom: 2.5%;
   z-index: 4;
   display: flex;
+  flex-direction: row;
   align-items: center;
   gap: 8px;
-  max-width: 48%;
+  max-width: 46%;
 }
 #link[hidden] { display: none; }
 #mechanism {

@@ -12,17 +12,19 @@ const FALLBACK_SEATS = [
   { slug: "wildcard", name: "Wildcard", title: "Unaligned advisor", lane: "The unconventional read, candor without padding", color: "#d87f7f", kind: "ollama", model: "hf.co/bofenghuang/violet twists-qwen3-8b", endpoint: "http://127.0.0.1:11434/v1/chat/completions", initials: "WLD" },
 ];
 
-// Five fixed marks. The floor chair sits opposite the lens and is not one of them.
+// Five fixed marks. Index 0 is the floor chair opposite the lens, and it is not a mark.
+// Homes are roster order. Taking the floor swaps that seat with the floor chair only.
 const SLOTS = [
   { id: "opposite", x: 50, anchor: "top" },
-  { id: "m1", n: 1, x: 18, anchor: "top" },
-  { id: "m2", n: 2, x: 82, anchor: "top" },
+  { id: "m1", n: 1, x: 12, anchor: "top" },
+  { id: "m2", n: 2, x: 88, anchor: "top" },
   { id: "m3", n: 3, x: 10, anchor: "mid" },
   { id: "m4", n: 4, x: 90, anchor: "mid" },
-  { id: "m5", n: 5, x: 30, anchor: "bottom" },
+  { id: "m5", n: 5, x: 16, anchor: "bottom" },
 ];
 
 const MECHANISM = "GET /api/seats";
+const DEAD_LINE = "Killed. It stays dead.";
 
 const state = {
   seats: FALLBACK_SEATS.map(copySeat),
@@ -67,6 +69,8 @@ const state = {
   linkDown: false,
 };
 
+let loadGen = 0;
+
 function copySeat(s) {
   return {
     slug: String(s.slug || ""),
@@ -84,7 +88,14 @@ function copySeat(s) {
 function $(id) { return document.getElementById(id); }
 
 function leaveFailure(repro) {
-  if (state.failures.some((f) => f.id === repro.id)) return;
+  const existing = state.failures.find((f) => f.id === repro.id);
+  if (existing) {
+    existing.text = repro.text;
+    existing.detail = repro.detail;
+    existing.mechanism = repro.mechanism;
+    existing.check = repro.check;
+    return;
+  }
   state.failures.push(repro);
 }
 
@@ -101,23 +112,31 @@ function remember(take, speech) {
   state.line = String(speech);
 }
 
-// One artifact in, nothing else. A killed artifact stays killed.
+// One artifact in. Nothing else is read. A killed artifact cannot come back.
+function callFromArtifact(artifact) {
+  const speech = artifact.status === "killed"
+    ? DEAD_LINE
+    : String(artifact.speech || artifact.text || "");
+  return {
+    floor: artifact.slug ? String(artifact.slug) : null,
+    speech: speech,
+    take: artifact.id,
+  };
+}
+
 function replay(artifact) {
   if (!artifact) return;
-  const source = {
+  if (artifact.kind !== "decision" && artifact.kind !== "claim") return;
+  const call = callFromArtifact({
     id: artifact.id,
     kind: artifact.kind,
     slug: artifact.slug,
     status: artifact.status,
     speech: artifact.speech,
     text: artifact.text,
-  };
-  if (source.kind !== "decision" && source.kind !== "claim") return;
-  const speech = source.status === "killed"
-    ? "Killed. It stays dead."
-    : String(source.speech || source.text || "");
-  state.floor = source.slug || null;
-  remember(source.id, speech);
+  });
+  state.floor = call.floor;
+  remember(call.take, call.speech);
   render();
 }
 
@@ -135,17 +154,18 @@ function giveFloor(seat) {
 }
 
 function layout() {
-  const seats = state.seats.slice();
-  const floorSeat = seats.find((s) => s.slug === state.floor) || null;
-  const ordered = [];
-  if (floorSeat) ordered.push(floorSeat);
-  for (const s of seats) {
-    if (!floorSeat || s.slug !== floorSeat.slug) ordered.push(s);
+  const seats = state.seats.slice(0, SLOTS.length);
+  const placed = seats.slice();
+  const floorIdx = placed.findIndex((s) => s.slug === state.floor);
+  if (floorIdx > 0) {
+    const home = placed[0];
+    placed[0] = placed[floorIdx];
+    placed[floorIdx] = home;
   }
   return SLOTS.map((slot, i) => ({
     slot: slot,
-    seat: ordered[i] || null,
-    floor: !!(floorSeat && ordered[i] && ordered[i].slug === floorSeat.slug),
+    seat: placed[i] || null,
+    floor: !!(placed[i] && placed[i].slug === state.floor),
   }));
 }
 
@@ -192,12 +212,12 @@ function renderSlots() {
       slot.appendChild(mark);
     }
     if (placed.seat) {
-      slot.style.setProperty("--seat", placed.seat.color);
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "seat plate" + (placed.floor ? " floor" : "");
       btn.style.setProperty("--seat", placed.seat.color);
       btn.dataset.slug = placed.seat.slug;
+      btn.setAttribute("aria-pressed", placed.floor ? "true" : "false");
 
       const role = document.createElement("div");
       role.className = "role";
@@ -313,8 +333,13 @@ function render() {
 }
 
 async function loadSeats() {
+  const gen = ++loadGen;
   try {
-    const r = await fetch("/api/seats", { headers: { accept: "application/json" } });
+    const r = await fetch("/api/seats", {
+      headers: { accept: "application/json" },
+      signal: AbortSignal.timeout(4000),
+    });
+    if (gen !== loadGen) return;
     if (!r.ok) throw new Error(MECHANISM + " " + r.status);
     let data;
     try { data = await r.json(); }
@@ -337,6 +362,7 @@ async function loadSeats() {
       });
     }
   } catch (error) {
+    if (gen !== loadGen) return;
     state.seats = FALLBACK_SEATS.map(copySeat);
     state.source = "fallback";
     state.runtime = "down";
@@ -350,12 +376,57 @@ async function loadSeats() {
       check: "fallback seats length is 6",
     });
   }
+  if (gen !== loadGen) return;
   if (state.floor && !state.seats.some((s) => s.slug === state.floor)) {
     state.floor = state.seats[0] ? state.seats[0].slug : null;
   }
   render();
 }
 
-$("reconnect").addEventListener("click", () => { loadSeats(); });
-replay(state.objects[0]);
-loadSeats();
+function boot() {
+  $("reconnect").addEventListener("click", () => { loadSeats(); });
+  replay(state.objects[0]);
+  loadSeats();
+}
+
+function assertReplay() {
+  if (FALLBACK_SEATS.length !== 6) throw new Error("check failed: fallback seats length is 6");
+  const live = callFromArtifact({
+    id: "d-replay",
+    slug: "exec-ceo",
+    status: "live",
+    speech: "A decision replays from one artifact.",
+    text: "other",
+  });
+  if (live.take !== "d-replay" || live.floor !== "exec-ceo" || live.speech !== "A decision replays from one artifact.") {
+    throw new Error("check failed: a decision must replay from one artifact");
+  }
+  const dead = callFromArtifact({
+    id: "d-kill",
+    slug: "exec-ceo",
+    status: "killed",
+    speech: "Chat chrome.",
+    text: "Chat chrome.",
+  });
+  if (dead.speech !== DEAD_LINE) throw new Error("check failed: a kill stays dead");
+  const claim = state.objects.find((o) => o.id === "c-ship");
+  if (!claim || String(claim.check || "").trim() !== "node --check team/board-v2/app.js") {
+    throw new Error("check failed: a claim that ships must name its check");
+  }
+  const savedFloor = state.floor;
+  state.floor = "maintenance";
+  const placed = layout();
+  state.floor = savedFloor;
+  if (placed.length !== 6 || placed.filter((p) => p.slot.n).length !== 5) {
+    throw new Error("check failed: five fixed marks");
+  }
+  if (placed[0].slot.id !== "opposite" || placed[0].seat.slug !== "maintenance" || !placed[0].floor) {
+    throw new Error("check failed: floor must sit opposite the lens");
+  }
+  if (placed[1].seat.slug !== "exec-cto" || placed[4].slot.n !== 4 || placed[4].seat.slug !== "exec-ceo" || placed[5].slot.n !== 5) {
+    throw new Error("check failed: marks must stay put");
+  }
+}
+
+assertReplay();
+if (typeof document !== "undefined") boot();
