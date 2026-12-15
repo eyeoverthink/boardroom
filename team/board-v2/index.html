@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Boardroom</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div id="call">
+  <div id="table">
+    <div id="objects"></div>
+    <p id="slate"></p>
+  </div>
+  <div id="lens" aria-label="empty chair, lens, facing the viewer">
+    <div class="chair-back"></div>
+    <div class="chair-seat"></div>
+    <div class="lens-label">lens</div>
+  </div>
+  <div id="slots"></div>
+  <div id="link" hidden>
+    <span id="mechanism">mechanism: GET /api/seats</span>
+    <button type="button" id="reconnect">Reconnect</button>
+  </div>
+</div>
+<noscript>app.js did not run. The room has no roster.</noscript>
+<script src="app.js"></script>
+</body>
+</html>

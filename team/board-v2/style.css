@@ -1,0 +1,302 @@
+/* Boardroom v2 — locked 16:9 call. No chat chrome.
+   The table is locked 16:9 and fills the center 60% of the frame. */
+
+:root {
+  --bg: #0b0e0a;
+  --felt: #1b2818;
+  --felt-deep: #10180e;
+  --ink: #e8ecdd;
+  --faint: #8b987c;
+  --brass: #d8b36a;
+  --wood: #1a140e;
+  --line: #3a4a2c;
+  --dead: #d87f7f;
+  --font: "Segoe UI", system-ui, sans-serif;
+  --display: Georgia, "Times New Roman", serif;
+}
+
+* { box-sizing: border-box; }
+html, body {
+  height: 100%;
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
+}
+
+/* The call is a locked 16:9 frame. */
+#call {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: min(100vw, calc(100vh * 16 / 9));
+  height: min(100vh, calc(100vw * 9 / 16));
+  aspect-ratio: 16 / 9;
+  background:
+    radial-gradient(ellipse at 50% 42%, #141c12 0%, var(--bg) 62%);
+  overflow: hidden;
+}
+
+#table {
+  position: absolute;
+  left: 20%;
+  top: 20%;
+  width: 60%;
+  height: 60%;
+  aspect-ratio: 16 / 9;
+  background:
+    radial-gradient(ellipse at center, #2a3a22 0%, var(--felt) 55%, var(--felt-deep) 100%);
+  box-shadow:
+    0 0 0 7px var(--wood),
+    0 0 0 8px #3a3224,
+    0 16px 36px rgba(0, 0, 0, 0.5);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  z-index: 1;
+}
+
+#objects {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  padding: 8px;
+  overflow: auto;
+  align-content: start;
+}
+
+.object {
+  background: #221c14;
+  border-top: 3px solid var(--object-color, var(--brass));
+  padding: 6px 7px 7px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.object header {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--object-color, var(--brass));
+}
+.object .body {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.35;
+  color: var(--ink);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.object .detail,
+.object .meta {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.3;
+  color: var(--faint);
+  word-break: break-word;
+}
+.object .proof {
+  margin: 0;
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 11px;
+  line-height: 1.35;
+  color: var(--brass);
+  word-break: break-word;
+}
+.object .actions { display: flex; gap: 6px; margin-top: 2px; }
+.object button {
+  font: inherit;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  padding: 2px 7px;
+  cursor: pointer;
+}
+.object button:hover { border-color: var(--brass); color: var(--brass); }
+.object.killed { background: #16120f; }
+.object.killed .body { text-decoration: line-through; color: #b7a29a; }
+.object.killed header { color: var(--dead); }
+
+#slate {
+  margin: 0;
+  padding: 3px 8px 5px;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: var(--faint);
+  text-align: center;
+}
+
+/* Five fixed marks plus the floor chair. The lens is the empty chair. */
+.slot {
+  position: absolute;
+  width: 14%;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+.slot.top { top: 1.6%; transform: translateX(-50%); }
+.slot.mid { top: 50%; transform: translate(-50%, -50%); }
+.slot.bottom { bottom: 1.6%; transform: translateX(-50%); }
+
+.mark {
+  font-size: 11px;
+  line-height: 1;
+  letter-spacing: 0.12em;
+  color: var(--brass);
+  font-style: normal;
+}
+.mark::before {
+  content: "+";
+  margin-right: 3px;
+}
+
+/* One face: role 11px, name 22px. Dim to 40% unless this seat holds the floor. */
+.seat {
+  width: 100%;
+  margin: 0;
+  padding: 6px 6px 7px;
+  border: 1px solid var(--seat, var(--line));
+  background: #121810;
+  color: inherit;
+  font: inherit;
+  text-align: center;
+  cursor: pointer;
+  opacity: 40%;
+}
+.seat.floor {
+  opacity: 1;
+  background: #1a2216;
+}
+.seat:focus-visible {
+  outline: 1px solid var(--seat, var(--brass));
+  outline-offset: 2px;
+}
+.role {
+  font-size: 11px;
+  line-height: 1.2;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--seat, var(--brass));
+}
+.name {
+  font-family: var(--display);
+  font-size: 22px;
+  line-height: 1.15;
+  color: var(--ink);
+  overflow-wrap: break-word;
+}
+
+/* Spoken line: its own plate, under the face, two lines max. */
+.spoken {
+  align-self: stretch;
+  margin: 0;
+  padding: 3px 5px;
+  border: 1px solid var(--seat, var(--line));
+  background: #1a2216;
+  font-size: 12px;
+  line-height: 1.3;
+  text-align: center;
+  color: var(--ink);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  max-height: calc(2.6em + 10px);
+}
+
+/* Empty chair in the foreground, opening toward the viewer. */
+#lens {
+  position: absolute;
+  left: 50%;
+  bottom: 1.2%;
+  transform: translateX(-50%);
+  width: 78px;
+  z-index: 3;
+  pointer-events: none;
+}
+.chair-back {
+  width: 46px;
+  height: 20px;
+  margin: 0 auto;
+  border: 2px solid #8a7044;
+  border-bottom: none;
+  border-radius: 7px 7px 0 0;
+  background: #2c261c;
+}
+.chair-seat {
+  position: relative;
+  width: 78px;
+  height: 14px;
+  border: 2px solid #8a7044;
+  border-radius: 3px;
+  background: #3d3426;
+}
+.chair-seat::after {
+  content: "";
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: -5px;
+  height: 6px;
+  background: #4a4030;
+  border-radius: 0 0 3px 3px;
+}
+.lens-label {
+  margin-top: 7px;
+  text-align: center;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--brass);
+}
+
+#link {
+  position: absolute;
+  right: 2.5%;
+  bottom: 2.5%;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 48%;
+}
+#link[hidden] { display: none; }
+#mechanism {
+  font-size: 11px;
+  line-height: 1.3;
+  color: var(--ink);
+}
+#reconnect {
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  background: var(--brass);
+  color: #1a1408;
+  border: none;
+  padding: 6px 10px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+#reconnect:hover { background: #e4c98a; }
+#reconnect:focus-visible { outline: 1px solid var(--ink); outline-offset: 2px; }
+
+noscript {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  font-size: 12px;
+  color: var(--dead);
+}
+
+#objects::-webkit-scrollbar { width: 8px; height: 8px; }
+#objects::-webkit-scrollbar-thumb { background: #3a4a2c; }
