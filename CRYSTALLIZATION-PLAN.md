@@ -545,3 +545,49 @@ the effector layer shape is now settled: native windows execution, typed
 syscalls, ledger evidence, driving HIS OWN applications (mender,
 scott-studios) — nothing foreign sandboxed, everything owned and proven.
 paths not yet located on this machine — operator to point.
+
+## THE MACHINE MAP (December 15 — operator-provided drive layout, persisted)
+
+J: (2TB) — fraymus archives: agent-factory, fraymus-ai-core, Fraymus-Core-System,
+  fraymus-workspaces, fraymus-ultimate-pull, fraynix-revised, fraynix-Studio,
+  java-memory-v2, Mario-Master-Fraymus, H-Drive mirror
+D: (1TB) — arcade tutorial series c01-c13, Java Games By eyeoverthink,
+  Fraynix + Fraynix-Installer, rea-main (REA itself is in the library),
+  rpg_engine_with_music, SteamLibrary
+H: (1TB) — ollama-main + ollama-models (LOCAL MODEL RUNTIME), openclaw-main,
+  Ouroboros, Rage3D series (CreatingAWindow/CVS/FPC-SourceBuild/VM),
+  the big FRAYMUS doctrine docs (DREAMSCAPE_ARCHITECTURE, GOVERNMENT_HARDENING,
+  ENGINE_INTEGRATION_PLAN, COMPLETE_SYSTEM_CATALOG)
+S: (1TB) — zip archives incl HTML_Organized-main (281MB), the MORGAN agent
+  playbook series (house-manager, revenue-agent, content-engine PDFs),
+  Quantum_Oracle, singularity-fraymus.pdf, fraymus-agi.pdf
+HOME (C:/Users/eyeka) — Fraymus-Mender (CONFIRMED: README, agent_workspace.py,
+  avatar.py, blind_review.py, benchmarks), fraymus-ouroboros, fraymus-ultimate,
+  fraymus-video-studio, fraymus-100-components, fraymus-bridge,
+  fraymus-comms-protocol, fraymus-memory-clients, creative-fraymus-enterprise,
+  cadence-backup, chandra-fraymus, ACE-Step-1.5, Fraynix-Studio,
+  fraynix-agency-platform, Fraynix-Agent-Engine, fraynix-dreamer-120b, fraynix-gpt
+
+## FRAYNIX-DREAMER-120B — the sovereign sibling discovered
+
+a complete sovereign agent already exists: file-first memory, numbered
+Ed25519-signed dreams in dreams/, CognitiveEventLedger.jsonl, java daemon
+:8080 bridging ollama persona, ECS council of three grok seats with
+quorum-gated signed mutations, owner-key boundary, sign-before-trust,
+measured evidence only — THE SAME DOCTRINE LAWS agentic-os was rebuilt
+with this week, independently pre-existing. resident identity:
+fx-fc1e-8d56-e3ea-0dca "Tryme" the DREAMER. the fx- identity scheme
+connects directly to the lineage/identity work in agentic-os.
+
+its AGENTS.md speaks to external agents with an introduction protocol:
+read order -> orientation packet (tools/agent_intro.py) -> verify
+(verify_dream.py --latest + unittest suite) -> introduce yourself with
+what you read/verified/can-cannot-do -> only then act, inside permissions.
+scott-studios location still unconfirmed — possibly inside one of the
+fraymus/fraynix folders or github-only.
+
+OWED NEXT SESSION (context-exhausted now): run the dreamer introduction
+protocol properly — pull, read the onboarding kit in order, generate the
+orientation packet, verify signatures + negative control, THEN introduce.
+that protocol is doctrine-aligned: verify before trusting, cite files,
+never reconstruct from memory.
