@@ -70,6 +70,9 @@ const server = createServer(async (req, res) => {
           width: Math.min(Number(input.width) || 512, 1024),
           height: Math.min(Number(input.height) || 512, 1024),
           seed: input.seed,
+          steps: input.steps != null ? Math.min(Math.max(Number(input.steps) || 2, 1), 12) : undefined,
+          cfg: input.cfg != null ? Math.min(Math.max(Number(input.cfg) || 1.5, 1), 8) : undefined,
+          negative: input.negative != null ? String(input.negative).slice(0, 300) : undefined,
         },
         _meta: { actor: "wildcard" },
       });
