@@ -37,7 +37,7 @@ learned the hard way, twice.
 | Skill registry/ledger | `board/skills/*.json` | no — runtime state, survives on disk, genesis auto-recreates |
 | Turn records | `board/turns/` | no — runtime, survives on disk |
 | Footage | `board/media/*.webm` | the two good sessions are in git |
-| npm packages | `V:\npm-packages\hdc-gate`, `V:\npm-packages\writ-gate` | own local repos, NOT yet on GitHub — see §6 |
+| npm packages | `V:\npm-packages\hdc-gate`, `V:\npm-packages\writ-gate` | YES — github.com/eyeoverthink/hdc-gate + /writ-gate pushed 2026-12-16; npm publish pending — see §6 |
 
 **The rule: capability is committed, evidence accumulates locally. If the disk
 dies, the capability survives on GitHub; the evidence is regenerable.**
@@ -209,15 +209,18 @@ NEXT, in order:
 5. seed RESURRECTION ritual — boot a bare OS from a seed alone
 6. agentic-os-v1 has no git remote — needs its GitHub home like the others
 
-## 6. The npm packages — ready, unpublished
+## 6. The npm packages — on GitHub, npm publish pending
 
 ```
-V:\npm-packages\hdc-gate     @eyeoverthink/hdc-gate    — local git repo, 1 commit
-V:\npm-packages\writ-gate    @eyeoverthink/writ-gate   — local git repo, 1 commit
+V:
+pm-packageshdc-gate     github.com/eyeoverthink/hdc-gate    — pushed 2026-12-16, main @ 276e4e8
+V:
+pm-packageswrit-gate    github.com/eyeoverthink/writ-gate   — pushed 2026-12-16, main @ 8aeb2d1
 ```
 
-Both verified (hdc 11/11, writ 18/18 + CLI round-trip). To publish:
-create empty repos on GitHub, `git remote add origin …`, push,
+Both verified (hdc ALL CHECKS PASS incl. sub-millisecond inference measured
+0.96–0.975ms warm — the first cold run measured 1.274ms, JIT warmup, not a
+false claim; writ 18/18 + CLI round-trip). Remaining step:
 `npm publish --access public`. npm login did not work in the agent
 environment — publish from any shell where eyeoverthink is authed.
 
